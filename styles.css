@@ -100,12 +100,16 @@ time .icon{width:16px;height:16px}
 .green{color:var(--green);width:max-content;font-weight:600;margin-top:24px}
 .green:hover{color:var(--deep)}
 footer{background:#073d33;color:#f5fffc}
-.foot-top{padding-top:46px;justify-content:space-between}
+.footer-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6%;padding-block:36px}
+.foot-top{justify-content:space-between}
 footer .brand{color:white}
-footer img{filter:brightness(0) invert(1)}
-.details{gap:20px 38px;flex-wrap:wrap;color:#d0e3de;padding-block:30px;font-size:.91rem}
+footer .brand img{filter:brightness(0) invert(1)}
+.wechat-qr{width:129px;height:129px;max-width:none;flex:none;box-sizing:content-box;background:#fff;border:4px solid white;border-radius:6px}
+.wechat-footer{margin:0;text-align:center;font-size:.875rem;color:#e1f2ec}
+.wechat-footer figcaption{margin-top:7px}
+.details{gap:14px 38px;flex-wrap:wrap;color:#d0e3de;padding-top:26px;font-size:.91rem}
 .details>*{display:flex;align-items:center;gap:9px}
-.details button{text-align:left}
+.details span{flex-basis:100%}
 footer nav{gap:36px}
 footer a:hover,footer button:hover{color:#f7d68d}
 .copyright{padding:19px 0;border-top:1px solid #ffffff2e;color:#b6cfc6;font-size:.85rem}
@@ -147,7 +151,9 @@ body:has(dialog[open]){overflow:hidden}
 dialog h2{font-size:1.8rem}
 dialog form button{position:absolute;top:22px;right:22px;border-radius:50%;height:36px;width:36px}
 dialog>p{color:var(--muted);margin-top:6px}
-.tip{font-size:.925rem;color:var(--deep);border-radius:8px;background:var(--mist);padding:14px 16px}
+.wechat-info{align-items:center;flex-wrap:wrap}
+.wechat-info span{display:block;font-size:.875rem;color:var(--muted);margin-top:4px}
+.wechat-info .wechat-qr{outline:1px solid var(--line)}
 .feedback:not(:empty){position:fixed;inset:auto 50% 6vh auto;transform:translateX(50%);width:max-content;max-width:88vw;color:white;background:#053f34;padding:9px 20px;border-radius:9px;z-index:10}
 
 @media(max-width:1160px){
@@ -196,7 +202,8 @@ dialog>p{color:var(--muted);margin-top:6px}
  .cards .byline{align-items:start;flex-direction:column}
  .cards .byline span{border:0;padding:0}
  .list .story{grid-template-columns:32% 1fr}
- footer nav{gap:18px}
+ footer nav{gap:14px;flex-wrap:wrap}
+ .foot-top{align-items:start;flex-direction:column;gap:20px}
  .paths{gap:24px;padding-block:50px}
 }
 @media(max-width:720px){
@@ -242,9 +249,11 @@ dialog>p{color:var(--muted);margin-top:6px}
  .split p,.paths p,.story p{font-size:1rem;line-height:1.88}
  .paths>div+div{border-top:1px solid #c9dad0;padding-top:28px}
  .foot-top,.details{flex-direction:column;align-items:start}
- .foot-top{padding-top:32px;gap:22px}
+ .footer-body{grid-template-columns:1fr;gap:20px;padding-block:32px}
+ .foot-top{gap:22px}
+ .wechat-footer{justify-self:center}
  footer nav{flex-wrap:wrap;gap:6px 15px;font-size:.9rem}
- .details{font-size:.875rem;padding-block:24px;gap:14px}
+ .details{font-size:.875rem;padding-top:24px;gap:14px}
  .details>*{align-items:flex-start}
  .details .icon{margin-top:3px}
  .banner{height:185px}
@@ -261,10 +270,12 @@ dialog>p{color:var(--muted);margin-top:6px}
  dialog form button{top:16px;right:16px}
  dialog>p{font-size:.905rem}
  .contact-info>div{flex-direction:column;gap:4px;padding:12px 0}
+ .contact-info .wechat-info{justify-content:start;margin-top:6px}
  dt{font-size:.875rem}
  dd{justify-content:space-between}
 }
 @media(max-width:380px){
+ .wechat-info{flex-direction:column;align-self:center;text-align:center}
  .brand span{font-size:1.09rem}
  .brand small{font-size:.39rem}
  .brand img{width:34px}
