@@ -39,41 +39,6 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener
   output.timer=setTimeout(()=>{output.textContent=''},2200);
 }));
 
-const hero = document.querySelector('.hero');
-if(hero) {
-  const panels=[...hero.querySelectorAll('.slide')];
-  const controls=[...hero.querySelectorAll('.dots button')];
-  let active=0;
-  function show(index) {
-    active=(index+panels.length)%panels.length;
-    panels.forEach((panel,i)=>{
-      panel.inert=i!==active;
-      panel.setAttribute('aria-hidden',String(i!==active));
-      controls[i].setAttribute('aria-pressed',String(i===active));
-    });
-  }
-  controls.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
-  hero.querySelector('.prev').addEventListener('click',()=>show(active-1));
-  hero.querySelector('.next').addEventListener('click',()=>show(active+1));
-  hero.addEventListener('keydown',event=>{
-    if(!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    show(active+(event.key==='ArrowLeft'?-1:1));
-    controls[active].focus({preventScroll:true});
-  });
-  let start;
-  hero.addEventListener('touchstart',event=>{
-    start=event.touches.length===1?event.touches[0]:null;
-  },{passive:true});
-  hero.addEventListener('touchend',event=>{
-    if(!start)return;
-    const {clientX,clientY}=event.changedTouches[0];
-    const dx=clientX-start.clientX;
-    if(Math.abs(dx)>Math.max(45,Math.abs(clientY-start.clientY)*1.5)) show(active+(dx>0?-1:1));
-    start=null;
-  });
-}
-
 const filters = document.querySelectorAll('.filters button');
 filters.forEach((filter,i)=>filter.addEventListener('click',()=>{
   filters.forEach(button=>button.setAttribute('aria-pressed',String(button===filter)));
