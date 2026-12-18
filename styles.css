@@ -1,4 +1,4 @@
-@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=team-1) format('woff2');font-weight:800;font-display:swap}
 :root{
  --brand:#2b3c74;--deep:#182961;--ink:#182645;--muted:#5f6d86;
  --button-face:#fff;--mist:#f3f6fc;--line:#e1e7f1;--bar:86px;
@@ -85,6 +85,8 @@ time .icon{width:16px;height:16px}
 .split p,.story p{color:#505e78;line-height:2;font-size:1.045rem;margin-bottom:14px}
 .brand-link{color:var(--brand);width:max-content;font-weight:600;margin-top:24px}
 .brand-link:hover{color:var(--deep)}
+.intro-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px;margin-top:24px}
+.intro-links .brand-link{margin:0}
 footer{background:#182956;color:#f6f9ff}
 .footer-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6%;padding-block:36px}
 .foot-top{justify-content:space-between}
@@ -103,6 +105,7 @@ footer a:hover,footer button:hover{color:#91caff}
 .banner{height:clamp(220px,19.5vw,380px);position:relative;isolation:isolate;color:white;display:grid;align-items:center}
 .banner img{object-position:center 40%}
 .city-banner img{object-position:center 15%}
+.campus-banner img{object-position:center 28%}
 .banner h1{font-size:clamp(2.3rem,3.6vw,4.5rem);letter-spacing:.09em}
 .banner span{color:#f1f6ff;letter-spacing:.2em}
 .archive{padding-block:44px 70px}
@@ -115,7 +118,38 @@ footer a:hover,footer button:hover{color:#91caff}
 .list p{margin-bottom:20px;font-size:1rem}
 aside{margin-top:40px;gap:16px;padding:24px 32px;background:var(--mist);border-radius:12px;color:var(--deep)}
 aside .contact{margin-left:auto}
+/* Teacher profiles */
+.faculty{padding-block:clamp(36px,4vw,64px) 68px}
+.teacher-links{display:none}
+.profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.2vw,36px)}
+.teacher{display:flex;flex-direction:column;--pad:clamp(24px,2.5vw,40px);padding:0 var(--pad) var(--pad);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #172e610a;scroll-margin-top:16px}
+@media(min-width:941px){
+ @supports(grid-template-rows:subgrid){
+  .teacher{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+  .credentials{align-content:center}
+ }
+}
+.teacher-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-inline:calc(-1 * var(--pad));padding:24px var(--pad);border-radius:15px 15px 0 0;background:linear-gradient(115deg,#f5f8ff 40%,#e3edfc);color:var(--brand)}
+.teacher-top h2{font-size:clamp(1.6rem,2vw,2.1rem);line-height:1.4;letter-spacing:.045em}
+.teacher-top p{font-size:.94rem;margin-top:4px;letter-spacing:.035em}
+.teacher-top .icon{width:54px;height:54px;stroke-width:1.2;color:#426198}
+.credentials{list-style:none;display:flex;gap:6px 17px;padding:0;flex-wrap:wrap;color:#4c6082;font-size:.9rem;margin:22px 0}
+.credentials li{display:flex;align-items:center;gap:7px}
+.credentials li:before{content:"";width:5px;height:5px;background:#709ad1;border-radius:50%}
+.teacher h3{font-size:1.125rem;letter-spacing:.025em;padding-top:20px;border-top:1px solid var(--line)}
+.bio{color:#495975;line-height:1.95;margin:8px 0 24px}
+.teacher blockquote{position:relative;margin:auto 0 0;padding-left:32px;font-size:1.05rem;font-weight:600;color:var(--brand)}
+.teacher blockquote:before{content:"“";position:absolute;left:0;top:-.1em;font:700 3rem/1 Georgia,serif;color:#779ad0}
+
+/* Company and culture */
 .split.profile{padding-bottom:0}
+.stages,.culture dl{display:grid;grid-template-columns:1fr 1fr;column-gap:7%}
+.stages{padding-block:48px 68px}
+.stages h2{display:flex;align-items:center;gap:12px;color:var(--brand);font-size:1.4rem;letter-spacing:.04em;border-top:1px solid var(--line);padding-top:30px;margin-bottom:12px}
+.stages p,.culture dd{color:#505e78;line-height:2;font-size:1.045rem}
+.culture{background:var(--mist);padding-block:56px}
+.culture dl{margin-top:32px;row-gap:28px}
+.culture dt{color:var(--brand);font-size:1.2rem;font-weight:700;margin-bottom:4px}
 .reach{padding-block:65px}
 .contact-info{margin:22px 0 0;line-height:1.65}
 .contact-info>div{display:flex;border-top:1px solid var(--line);padding:18px 0;gap:20px}
@@ -176,6 +210,11 @@ dialog>p{color:var(--muted);margin-top:6px}
  .list .story{grid-template-columns:32% 1fr}
  footer nav{gap:14px;flex-wrap:wrap}
  .foot-top{align-items:start;flex-direction:column;gap:20px}
+ .profiles{grid-template-columns:1fr}
+ .teacher-links{display:flex;list-style:none;flex-wrap:wrap;padding:0;margin:0 0 22px;background:var(--mist);border-radius:9px}
+ .teacher-links li{flex:1;text-align:center}
+ .teacher-links a{display:block;padding:13px 0;color:var(--brand);font-weight:600}
+ .teacher:target{border-color:#88a9dc}
 }
 @media(max-width:720px){
  :root{--bar:66px}
@@ -227,6 +266,25 @@ dialog>p{color:var(--muted);margin-top:6px}
  aside{flex-wrap:wrap;padding:19px;font-size:.94rem}
  aside>.icon{display:none}
  aside .contact{margin-left:0}
+ .faculty{padding-block:22px 38px}
+ .teacher-links{font-size:.9rem;margin-bottom:18px}
+ .teacher{--pad:20px}
+ .teacher-top{padding-block:18px}
+ .teacher-top .icon{width:42px;height:42px}
+ .teacher-top p,.credentials{font-size:.86rem}
+ .credentials{gap:6px 13px;margin:17px 0}
+ .teacher h3{padding-top:15px;font-size:1.06rem}
+ .bio{margin-bottom:18px;font-size:.96rem;line-height:1.9}
+ .teacher blockquote{font-size:.975rem;padding-left:25px}
+ .teacher blockquote:before{font-size:2.4rem}
+ .stages,.culture dl{grid-template-columns:1fr;row-gap:20px}
+ .stages{padding-block:0 38px}
+ .stages>div:first-child h2{border-top:0}
+ .stages h2{font-size:1.25rem;margin-bottom:7px;padding-top:20px}
+ .stages p,.culture dd{line-height:1.88;font-size:1rem}
+ .culture{padding-block:34px}
+ .culture dl{margin-top:20px}
+ .culture dt{font-size:1.1rem;margin-bottom:0}
  .reach{padding-block:38px}
  dialog{padding:24px}
  dialog form button{top:16px;right:16px}
