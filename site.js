@@ -1,20 +1,5 @@
 'use strict';
 
-const menu = document.querySelector('.menu');
-function toggleMenu(open) {
-  menu.setAttribute('aria-expanded',String(open));
-  menu.setAttribute('aria-label',open ? '关闭菜单' : '打开菜单');
-}
-menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded')==='false'));
-document.addEventListener('click',event=>{
-  if (!menu.contains(event.target)) toggleMenu(false);
-});
-document.addEventListener('keydown', event=>{
-  if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {
-    toggleMenu(false);
-    menu.focus();
-  }
-});
 const dialog = document.querySelector('dialog');
 document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',()=>dialog.showModal()));
 dialog.addEventListener('click',event=>{
