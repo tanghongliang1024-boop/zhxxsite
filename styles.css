@@ -1,4 +1,4 @@
-@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-6) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-7) format('woff2');font-weight:800;font-display:swap}
 :root{
  --brand:#2b3c74;--deep:#182961;--ink:#182645;--muted:#5f6d86;
  --button-face:#fff;--mist:#f3f6fc;--line:#e1e7f1;--bar:86px;
@@ -76,6 +76,21 @@ header nav a[aria-current]:after,header nav a:hover:after{transform:scaleX(1)}
 .byline{color:var(--muted);font-size:.865rem;line-height:1.5}
 time{gap:6px;font-family:Arial,sans-serif}
 time .icon{width:16px;height:16px}
+.home-updates{padding-bottom:clamp(44px,5vw,80px)}
+.updates{list-style:none;padding:0;margin:0}
+.updates li{border-bottom:1px solid var(--line)}
+.home-updates .updates{border-top:1px solid var(--line)}
+.update{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(22px,3vw,50px);padding-block:30px}
+.home-updates .update{padding-block:20px}
+.update time{font-size:1rem;color:var(--muted)}
+.update h3{font-size:1.1rem}
+.update h2,.update h3{text-wrap:balance}
+.update h2{font:700 clamp(1.25rem,1.7vw,1.55rem)/1.5 "PingFang SC","Microsoft YaHei",sans-serif}
+.update p{margin-top:9px;line-height:1.9;color:#505e78;max-width:52em}
+.update .icon{color:var(--brand);width:24px;height:24px}
+.update:hover,.update:focus-visible{color:var(--brand);background:var(--mist)}
+.archive .update time{color:var(--brand);font-weight:600;border-left:4px solid #96bbeb;padding-left:14px}
+.archive .update .icon{box-sizing:content-box;border:1px solid var(--line);border-radius:50%;padding:10px}
 .about-panel{background:var(--mist)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding-block:76px}
 .river{width:100%;height:100%;min-height:320px;max-height:380px;object-fit:cover;border-radius:14px}
@@ -212,7 +227,7 @@ dialog>p{color:var(--muted);margin-top:6px}
  .bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:64px 44px}
  header .contact{grid-area:1/2}
  header nav{grid-area:2/1/3/-1;justify-content:space-between;gap:0;border-top:1px solid var(--line)}
- header nav a{padding-inline:.35em;font-size:clamp(.875rem,3.95vw,1.05rem);letter-spacing:.02em}
+ header nav a{padding-inline:.1em;font-size:clamp(.83rem,3.95vw,1.05rem);letter-spacing:0}
  header nav a:after{bottom:0;height:3px}
 }
 @media(max-width:720px){
@@ -248,13 +263,22 @@ dialog>p{color:var(--muted);margin-top:6px}
  .footer-body{grid-template-columns:1fr;gap:20px;padding-block:32px}
  .foot-top{gap:22px}
  .wechat-footer{justify-self:center}
- footer nav{flex-wrap:wrap;gap:6px 15px;font-size:.9rem}
+ footer nav{width:100%;justify-content:space-between;gap:6px;font-size:clamp(.82rem,3.85vw,.95rem)}
  .details{font-size:.875rem;padding-top:24px;gap:14px}
  .details>*{align-items:flex-start}
  .details .icon{margin-top:3px}
  .banner{height:185px}
  .banner span{font-size:.76rem}
  .archive{padding-block:26px 45px}
+ .update{grid-template-columns:1fr auto;gap:6px 10px;padding-block:22px}
+ .update time{font-size:.875rem}
+ .update .icon{grid-area:1/2/3}
+ .update h3{font-size:1rem}
+ .archive .update .icon{grid-row:1;padding:0;border:0;width:20px;height:20px}
+ .archive .update div{grid-column:1/-1}
+ .archive .update time{padding-left:8px;border-width:3px}
+ .archive .update h2{font-size:1.15rem}
+ .archive .update p{font-size:.96rem}
  .filters{gap:8px}
  .filters button{padding:6px 12px;font-size:.885rem}
  .list .story{gap:0;padding:22px 0}
@@ -293,7 +317,7 @@ dialog>p{color:var(--muted);margin-top:6px}
  .teacher-top p{font-size:.82rem;letter-spacing:0}
  .wechat-info{flex-direction:column;align-self:center;text-align:center}
  header .brand img{width:43vw}
- header nav a{padding-inline:.2em}
+ header nav a{padding-inline:0}
  header .contact{padding-inline:10px;font-size:.835rem}
  header .contact .icon,.heading span{display:none}
  .actions{gap:9px}
