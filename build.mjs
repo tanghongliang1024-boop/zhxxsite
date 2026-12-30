@@ -13,7 +13,7 @@ const files = {
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-8'+(server?'-report-1':'');
+const revision = 'nav-8'+(server?'-report-2':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -117,21 +117,32 @@ for(const {slug,photos} of reports){
  for(const photo of photos) cpSync(`server/photos/${slug}/${photo.name}.jpg`,`${output}/assets/updates/${slug}/${photo.name}.jpg`);
 }
 const photoPath=(slug,photo)=>`assets/updates/${slug}/${photo.name}.jpg`;
+const photoSize=({width=1706,height=1280})=>`width="${Number(width)}" height="${Number(height)}"`;
 function updateRow({date,title,summary,page,slug,photos},full=false){
  const url=slug?`${slug}.html?v=${revision}`:links[page];
  if(!url) throw new Error('公司动态链接无效：'+page);
  return `<li><a class="update" href="${url}">
   <time datetime="${esc(date)}">${esc(date)}</time>
-  <div>${full&&slug?`<img class="update-thumb" src="${photoPath(slug,photos[0])}" width="1706" height="1280" alt="">`:''}${full?`<h2>${esc(title)}</h2><p>${esc(summary)}</p>`:`<h3>${esc(title)}</h3>`}</div>
+  <div>${full&&slug?`<img class="update-thumb" src="${photoPath(slug,photos[0])}" ${photoSize(photos[0])} alt="">`:''}${full?`<h2>${esc(title)}</h2><p>${esc(summary)}</p>`:`<h3>${esc(title)}</h3>`}</div>
   ${icon('arrow')}
  </a></li>`;
 }
-function reportPage({date,title,summary,paragraphs,slug,photos}){
+const reportParagraphs=(lines=[])=>lines.map(p=>`<p>${esc(p)}</p>`).join('\n');
+function reportProfile({title,intro,sections}){
+ return `<section class="report-profile" aria-labelledby="profile-title">
+  <h2 id="profile-title">${esc(title)}</h2>
+  <p>${esc(intro)}</p>
+  ${sections.map(({heading,items,paragraphs})=>`<h3>${esc(heading)}</h3>
+   ${items?`<ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}
+   ${reportParagraphs(paragraphs)}`).join('\n')}
+ </section>`;
+}
+function reportPage({date,title,summary,paragraphs,slug,photos,profile}){
  const [year,month,day]=date.split('-');
  const figure=(photo,lead=false)=>{
   const path=photoPath(slug,photo);
   return `<figure><a href="${path}" ${external} aria-label="查看大图：${esc(photo.caption)}">
-   <img src="${path}" width="1706" height="1280" alt="${esc(photo.caption)}" ${lead?'fetchpriority="high"':'loading="lazy"'}>
+   <img src="${path}" ${photoSize(photo)} alt="${esc(photo.caption)}" ${lead?'fetchpriority="high"':'loading="lazy"'}>
   </a><figcaption>${esc(photo.caption)}</figcaption></figure>`;
  };
  return `<article class="wrap report">
@@ -140,8 +151,9 @@ function reportPage({date,title,summary,paragraphs,slug,photos}){
   <time datetime="${esc(date)}">${icon('calendar')}${year}年${Number(month)}月${Number(day)}日</time>
   <p>${esc(summary)}</p>
   ${figure(photos[0],true)}
-  ${paragraphs.map(p=>`<p>${esc(p)}</p>`).join('\n')}
-  <div class="report-gallery">${photos.slice(1).map(photo=>figure(photo)).join('\n')}</div>
+  ${reportParagraphs(paragraphs)}
+  ${photos.length>1?`<div class="report-gallery">${photos.slice(1).map(photo=>figure(photo)).join('\n')}</div>`:''}
+  ${profile?reportProfile(profile):''}
   <a class="report-back" href="${links.公司动态}">${icon('arrow')}返回公司动态</a>
  </article>`;
 }

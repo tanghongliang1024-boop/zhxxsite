@@ -134,12 +134,22 @@ for(const item of allUpdates.filter(u=>u.slug))test(item.slug+' 活动日期、�
   const [year,month,day]=item.date.split('-').map(Number);
   assert.ok(article.includes('datetime="'+item.date+'"') && article.includes(year+'年'+month+'月'+day+'日'));
   assert.ok(article.includes('href="updates.html'+revision+'"'));
-  assert.deepEqual([...article.matchAll(/<p>(.*?)<\/p>/g)].map(m=>m[1]),[item.summary,...item.paragraphs]);
+  const expected=[item.summary,...item.paragraphs];
+  if(item.profile){
+    const {title,intro,sections}=item.profile;
+    assert.ok(article.includes('<h2 id="profile-title">'+title+'</h2>'));
+    expected.push(intro,...sections.flatMap(s=>s.paragraphs??[]));
+    assert.deepEqual([...article.matchAll(/<h3>(.*?)<\/h3>/g)].map(m=>m[1]),sections.map(s=>s.heading));
+    assert.deepEqual([...article.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]),sections.flatMap(s=>s.items??[]));
+  }
+  assert.deepEqual([...article.matchAll(/<p>(.*?)<\/p>/g)].map(m=>m[1]),expected);
   const figures=[...article.matchAll(/<figure><a href="([^"]+)"[^>]*>\s*<img src="([^"]+)"/g)];
   assert.equal(figures.length,item.photos.length);
   const photos=new Set();
-  for(const [,href,src] of figures){
+  for(const [i,[,href,src]] of figures.entries()){
     assert.equal(href,src);
+    assert.equal(src,'assets/updates/'+item.slug+'/'+item.photos[i].name+'.jpg');
+    assert.ok(article.includes('<figcaption>'+item.photos[i].caption+'</figcaption>'));
     const data=readFileSync(output+'/'+src);
     assert.equal(data.readUInt16BE(),0xffd8);
     photos.add(data.toString('base64'));
