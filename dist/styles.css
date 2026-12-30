@@ -1,4 +1,4 @@
-@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-8) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-9) format('woff2');font-weight:800;font-display:swap}
 :root{
  --brand:#2b3c74;--deep:#182961;--ink:#182645;--muted:#5f6d86;
  --button-face:#fff;--mist:#f3f6fc;--line:#e1e7f1;--bar:86px;
@@ -21,7 +21,7 @@ header{position:sticky;top:0;background:white;z-index:8;box-shadow:0 1px 0 #1626
 .bar{height:var(--bar);justify-content:space-between}
 .brand{flex:none;line-height:1}
 .brand img{width:204px;height:auto;transform:translateY(2px)}
-nav{gap:clamp(1.6rem,3.25vw,3.5rem);white-space:nowrap}
+nav{gap:clamp(1.2rem,2.7vw,3rem);white-space:nowrap}
 header nav{height:100%}
 header nav a{display:grid;align-items:center;position:relative;height:100%;font-size:1.07rem;font-weight:500;letter-spacing:.03em;color:#1d2b49}
 header nav a[aria-current],header nav a:hover,.more:hover,dd a:hover{color:var(--brand)}
@@ -110,7 +110,7 @@ footer .brand img{width:190px;filter:brightness(0) invert(1)}
 .details{gap:14px 38px;flex-wrap:wrap;color:#d3dff7;padding-top:26px;font-size:.91rem}
 .details>*{display:flex;align-items:center;gap:9px}
 .details span{flex-basis:100%}
-footer nav{gap:clamp(16px,2.3vw,36px)}
+footer nav{gap:clamp(12px,1.75vw,28px)}
 footer a:hover,footer button:hover{color:#91caff}
 .copyright{padding:19px 0;border-top:1px solid #ffffff2e;color:#b7c7e4;font-size:.85rem}
 
@@ -165,6 +165,13 @@ aside .contact{margin-left:auto}
 .stages{padding-block:48px 68px}
 .stages h2{display:flex;align-items:center;gap:12px;color:var(--brand);font-size:1.4rem;letter-spacing:.04em;border-top:1px solid var(--line);padding-top:30px;margin-bottom:12px}
 .stages p,.culture dd{color:#505e78;line-height:2;font-size:1.045rem}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7%;padding-block:52px 68px}
+.services h2{display:flex;align-items:center;gap:12px;color:var(--brand);font:700 1.55rem/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+.services dl>div{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.services dt{width:auto;height:auto;color:var(--ink);font-size:1.12rem;font-weight:700;margin-bottom:6px}
+.services dd{color:#505e78;line-height:1.9}
+.services aside{grid-column:1/-1}
+.services aside a{font-weight:700}
 .culture{background:var(--mist);padding-block:56px}
 .culture dl{margin-top:32px;row-gap:28px}
 .culture dt{color:var(--brand);font-size:1.2rem;font-weight:700;margin-bottom:4px}
@@ -192,7 +199,7 @@ dialog>p{color:var(--muted);margin-top:6px}
  :root{--bar:78px}
  .wrap{width:88%}
  .brand img{width:182px}
- header nav{gap:2.7vw}
+ header nav{gap:2vw}
  header nav a{font-size:1rem}
  .contact{padding-inline:17px}
  .hero{height:460px}
@@ -206,7 +213,8 @@ dialog>p{color:var(--muted);margin-top:6px}
 @media(max-width:940px){
  :root{--bar:72px}
  header .brand img{width:166px}
- header nav{gap:2.2vw}
+ header nav{gap:1.45vw}
+ header nav a{font-size:.94rem}
  .hero{height:425px}
  .hero-content{padding-left:1%}
  .scene{object-position:53% center}
@@ -302,6 +310,10 @@ dialog>p{color:var(--muted);margin-top:6px}
  .teacher blockquote{font-size:.975rem;padding-left:25px}
  .teacher blockquote:before{font-size:2.4rem}
  .stages,.culture dl{grid-template-columns:1fr;row-gap:20px}
+ .services{grid-template-columns:1fr;row-gap:32px;padding-block:32px 42px}
+ .services aside{margin-top:0}
+ .services h2{font-size:1.35rem}
+ .services dt{font-size:1.05rem}
  .stages{padding-block:0 38px}
  .stages>div:first-child h2{border-top:0}
  .stages h2{font-size:1.25rem;margin-bottom:7px;padding-top:20px}
@@ -318,7 +330,12 @@ dialog>p{color:var(--muted);margin-top:6px}
  dt{font-size:.875rem}
  dd{justify-content:space-between}
 }
-@media(max-width:450px){
+@media(max-width:480px){
+ :root{--bar:148px}
+ .bar{grid-template-rows:64px 84px}
+ header nav,footer nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;font-size:.94rem}
+ header nav a{font-size:.94rem}
+ footer nav a{padding-block:6px}
  .teacher-links{justify-content:center}
  .teacher-links li{flex:0 0 33.333%}
 }

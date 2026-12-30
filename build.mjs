@@ -8,12 +8,12 @@ const address = '湖南省长沙市天心区友谊路尚都国际2a栋27楼智�
 const email = '739597371@qq.com';
 const phone = '13637493290';
 const files = {
-  '首页':'index.html', '高考资讯':'news.html', '公司动态':'updates.html', '师资力量':'teachers.html', '关于我们':'about.html'
+  '首页':'index.html', '高考资讯':'news.html', '公司动态':'updates.html', '产品与服务':'services.html', '师资力量':'teachers.html', '关于我们':'about.html'
 };
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-8'+(server?'-report-4':'');
+const revision = 'nav-9'+(server?'-report-4':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -218,6 +218,27 @@ const team = banner('师资力量','OUR TEAM','campus')+`
  <aside>${icon('message')}<div>想和老师聊聊选科、择校或求职计划？可以致电或通过微信公众号联系我们。</div>
  <button class="contact" data-contact>联系老师</button></aside>
 </div>`;
+const services = banner('产品与服务','PRODUCTS &amp; SERVICES','study')+`
+<div class="wrap services">
+ <section>
+  <h2>${icon('book')}高中升学规划</h2>
+  <dl>
+   <div><dt>高一选科</dt><dd>结合学生的兴趣和目标专业的选科要求，比较不同科目组合，了解各组合可以报考的专业。</dd></div>
+   <div><dt>高二升学准备</dt><dd>比较不同升学途径的报名条件和准备时间，梳理接下来需要完成的事项。</dd></div>
+   <div><dt>高三择校与志愿填报</dt><dd>根据考生位次、招生政策和往年录取数据筛选院校与专业，安排“冲、稳、保”志愿梯度，逐项检查专业调剂、滑档和退档风险。</dd></div>
+  </dl>
+ </section>
+ <section>
+  <h2>${icon('cap')}大学发展规划</h2>
+  <dl>
+   <div><dt>学业与职业方向</dt><dd>结合所学专业、个人兴趣和职业目标，梳理大学期间的学习重点。</dd></div>
+   <div><dt>考研与保研</dt><dd>对照目标院校的要求，梳理备考或申请所需的材料，安排各阶段的准备时间。</dd></div>
+   <div><dt>就业准备</dt><dd>针对考公、考编和央国企求职，核对岗位的专业和学历要求，制定备考与求职计划。</dd></div>
+  </dl>
+ </section>
+ <aside>${icon('message')}<div>想了解哪项服务适合你？欢迎致电 <a href="tel:${phone}">${phone}</a> 咨询。</div>
+ <button class="contact" data-contact>联系我们</button></aside>
+</div>`;
 const about = banner('关于我们','ABOUT US','city')+`
 <section class="wrap profile split">
  <div>${sectionHeading('公司介绍','INTRODUCTION')}${intro}
@@ -248,6 +269,7 @@ for (const [page,body,desc,file=files[page],title=page==='首页'?brand:page] of
  ['首页',home,company+'官网，阅读高考资讯和公司动态，了解升学与就业规划服务、师资力量和联系方式。'],
  ['高考资讯',news,'智荟潇湘教育高考资讯，阅读院校解读、专业介绍和教育资讯。'],
  ['公司动态',companyNews,brand+'公司动态，了解团队近况、服务更新和公司公告。'],
+ ['产品与服务',services,brand+'高中升学规划与大学发展规划服务，涵盖选科、择校、志愿填报、深造和就业准备。'],
  ['师资力量',team,brand+'师资力量，了解'+teachers.map(t=>t.name).join('、')+'的专业资历、擅长方向与服务理念。'],
  ['关于我们',about,company+'的公司介绍、规划服务、企业文化和联系方式。'],
  ...reports.map(item=>['公司动态',reportPage(item),item.summary,item.slug+'.html',item.title])
