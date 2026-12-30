@@ -13,7 +13,7 @@ const files = {
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-8'+(server?'-report-2':'');
+const revision = 'nav-8'+(server?'-report-3':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -137,7 +137,10 @@ function reportProfile({title,intro,sections}){
    ${reportParagraphs(paragraphs)}`).join('\n')}
  </section>`;
 }
-function reportPage({date,title,summary,paragraphs,slug,photos,profile}){
+function reportPage({date,title,titleParts,summary,paragraphs,slug,photos,profile}){
+ const heading=titleParts?.join('')===title
+  ? titleParts.map(part=>`<span>${esc(part)}</span>`).join('')
+  : esc(title);
  const [year,month,day]=date.split('-');
  const figure=(photo,lead=false)=>{
   const path=photoPath(slug,photo);
@@ -147,7 +150,7 @@ function reportPage({date,title,summary,paragraphs,slug,photos,profile}){
  };
  return `<article class="wrap report">
   <a class="report-back" href="${links.公司动态}">${icon('arrow')}公司动态</a>
-  <h1>${esc(title)}</h1>
+  <h1>${heading}</h1>
   <time datetime="${esc(date)}">${icon('calendar')}${year}年${Number(month)}月${Number(day)}日</time>
   <p>${esc(summary)}</p>
   ${figure(photos[0],true)}
