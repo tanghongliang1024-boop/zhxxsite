@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, cpSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { services as coreServices } from './services.mjs';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 
 const company = '长沙智荟潇湘教育咨询有限公司';
@@ -13,7 +14,7 @@ const files = {
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-9-services-3-about-1'+(server?'-report-4':'');
+const revision = 'nav-9-services-4-about-1'+(server?'-report-4':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -221,7 +222,8 @@ const team = banner('师资力量','OUR TEAM','campus')+`
 const qihang = {
  id: 'qihang',
  title: '启航计划-初高中陪跑',
- alt: '中学生与老师一起讨论学习计划',
+ cover: ['qihang', 1672, 941],
+ alt: '中学生与老师一起讨论学习计划示意图',
  summary: '从学习习惯、时间管理到考试复盘，陪伴初高中学生建立自己的学习计划。',
  intro: '面向希望改善考试成绩或排名、调整学习习惯和方法、学会管理时间的初高中学生，也为亲子沟通遇到困难的家庭提供指导。',
  sections: [
@@ -264,7 +266,8 @@ const qihang = {
 const yangfan = {
  id: 'yangfan',
  title: '扬帆计划-大学陪跑',
- alt: '大学生在图书馆交流课程内容',
+ cover: ['yangfan', 1672, 941],
+ alt: '大学生在图书馆交流课程内容示意图',
  summary: '从大一选课与绩点规划开始，逐步准备保研、考研、留学或就业。',
  intro: '从大一入学开始，规划师和学生一起梳理专业课程、学分要求和绩点目标，安排每学期的学习任务。随着兴趣和目标逐渐明确，再选择保研、考研、留学或就业方向。',
  sections: [
@@ -317,11 +320,14 @@ const yangfan = {
   }
  ]
 };
-const plans=[qihang,yangfan];
-function planCard({id,title,summary}){
+const plans=[...coreServices,qihang,yangfan];
+function planCover([name,width,height],alt=''){
+ return `<img src="assets/${name}.webp" width="${width}" height="${height}" alt="${esc(alt)}" ${alt?'fetchpriority="high"':'loading="lazy"'}>`;
+}
+function planCard({id,title,summary,cover}){
  return `<a class="plan-card" id="${id}" href="${id}.html?v=${revision}">
-  <img src="assets/${id}.webp" width="1672" height="941" alt="">
-  <div><h2>${title}</h2><p>${summary}</p>
+  ${planCover(cover)}
+  <div><h2>${esc(title)}</h2><p>${esc(summary)}</p>
   <span class="more">查看服务详情 ${icon('arrow')}</span></div>
  </a>`;
 }
@@ -334,25 +340,53 @@ function planFigure([name,caption]){
   </a>
  </figure>`;
 }
-function planPage({id,title,alt,intro,sections}){
+function serviceSection({heading,items,note}){
+ return `<section class="service-group">
+  <h2>${esc(heading)}</h2>
+  <dl>${items.map(([name,description,options])=>`<div>
+   <dt>${esc(name)}</dt>
+   <dd>${esc(description)}${options?`<ul>${options.map(option=>`<li>${esc(option)}</li>`).join('')}</ul>`:''}</dd>
+  </div>`).join('\n')}</dl>
+  ${note?`<p class="materials">${esc(note)}</p>`:''}
+ </section>`;
+}
+function guidanceFlow(steps){
+ return `<section class="guidance-flow">
+  <h2>文化生志愿填报流程</h2>
+  <div class="guidance-content">
+   <ol>${steps.map(([label,description])=>`<li><strong>${esc(label)}</strong><p>${esc(description)}</p></li>`).join('\n')}</ol>
+   <div class="guidance-photos">
+    ${steps.filter(step=>step[2]).map(([label,,photo])=>{
+     const src=`assets/plans/zhiyuan-${photo}.webp`;
+     return `<figure><a href="${src}" ${external} aria-label="查看大图：${esc(label)}">
+      <img src="${src}" alt="${esc(label)}现场" width="523" height="257" loading="lazy">
+     </a><figcaption>${esc(label)}</figcaption></figure>`;
+    }).join('\n')}
+   </div>
+  </div>
+  <p class="materials">以上为文化生志愿填报的主要流程，具体服务内容以服务合同约定为准。</p>
+ </section>`;
+}
+function planPage({title,cover,alt,intro,sections,steps}){
  const back=`<a class="plan-back" href="${links.产品与服务}">${icon('arrow')}返回产品与服务</a>`;
  const contact=`<button class="contact" data-contact>${icon('support')}咨询${title.split('-')[0]}</button>`;
  return `<article class="wrap plan">
   ${back}
   <div class="plan-intro">
-   <div><h1>${title}</h1><p>${intro}</p>${contact}</div>
-   <img src="assets/${id}.webp" alt="${alt}示意图" width="1672" height="941" fetchpriority="high">
+   <div><h1>${esc(title)}</h1><p>${esc(intro)}</p>${contact}</div>
+   ${planCover(cover,alt)}
   </div>
-  ${sections.map(({heading,body,figure})=>`<section class="plan-section">
-   <div><h2>${heading}</h2>${body}</div>
-   ${figure?planFigure(figure):''}
+  ${sections.map(section=>section.items?serviceSection(section):`<section class="plan-section">
+   <div><h2>${esc(section.heading)}</h2>${section.body}</div>
+   ${section.figure?planFigure(section.figure):''}
   </section>`).join('\n')}
+  ${steps?guidanceFlow(steps):''}
   <aside>${back}${contact}</aside>
  </article>`;
 }
 const services = banner('产品与服务','PRODUCTS &amp; SERVICES','study')+`
 <div class="wrap services">
- ${plans.map(planCard).join('\n')}
+ <div class="plan-catalog">${plans.map(planCard).join('\n')}</div>
  <section>
   <h2>${icon('book')}高中升学规划</h2>
   <dl>
@@ -412,7 +446,7 @@ for (const [page,body,desc,file=files[page],title=page==='首页'?brand:page] of
  ['首页',home,company+'官网，阅读高考资讯和公司动态，了解升学与就业规划服务、师资力量和联系方式。'],
  ['高考资讯',news,'智荟潇湘教育高考资讯，阅读院校解读、专业介绍和教育资讯。'],
  ['公司动态',companyNews,brand+'公司动态，了解团队近况、服务更新和公司公告。'],
- ['产品与服务',services,brand+'启航计划-初高中陪跑、扬帆计划-大学陪跑、高中升学规划与大学发展规划服务，涵盖学习方法、绩点提升和升学就业准备。'],
+ ['产品与服务',services,brand+'提供'+plans.map(p=>p.title).join('、')+'，覆盖高中升学规划与大学发展规划。'],
  ['师资力量',team,brand+'师资力量，了解'+teachers.map(t=>t.name).join('、')+'的专业资历、擅长方向与服务理念。'],
  ['关于我们',about,company+'的公司介绍、规划服务、企业文化和联系方式。'],
  ...plans.map(plan=>['产品与服务',planPage(plan),plan.intro,plan.id+'.html',plan.title]),

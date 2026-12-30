@@ -1,4 +1,4 @@
-@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-9-services-3-about-1) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-9-services-4-about-1) format('woff2');font-weight:800;font-display:swap}
 :root{
  --brand:#2b3c74;--deep:#182961;--ink:#182645;--muted:#5f6d86;
  --button-face:#fff;--mist:#f3f6fc;--line:#e1e7f1;--bar:86px;
@@ -172,20 +172,23 @@ aside .contact{margin-left:auto}
 .stages{padding-block:48px 68px}
 .stages h2{display:flex;align-items:center;gap:12px;color:var(--brand);font-size:1.4rem;letter-spacing:.04em;border-top:1px solid var(--line);padding-top:30px;margin-bottom:12px}
 .stages p,.culture dd{color:#505e78;line-height:2;font-size:1.045rem}
-.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7%;padding-block:52px 68px}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5%;padding-block:52px 68px}
 .services h2{display:flex;align-items:center;gap:12px;color:var(--brand);font:700 1.55rem/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
 .services dl>div{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
 .services dt{width:auto;height:auto;color:var(--ink);font-size:1.12rem;font-weight:700;margin-bottom:6px}
 .services dd{color:#505e78;line-height:1.9}
 .services aside{grid-column:1/-1}
 .services aside a{font-weight:700}
-.services{column-gap:5%}
-.plan-card{display:flex;flex-direction:column;margin-bottom:48px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.plan-catalog{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.2vw,34px);margin-bottom:52px}
+.plan-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .plan-card:hover,.plan-card:focus-visible{box-shadow:0 8px 26px #18295618;border-color:#adc7ec}
-.plan-card img{width:100%;height:auto}
-.plan-card>div{padding:clamp(18px,2vw,30px);flex:1;display:flex;flex-direction:column;gap:12px}
+.plan-card img,.plan-intro img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.plan-card img[src="assets/hero.webp"],.plan-intro img[src="assets/hero.webp"]{object-position:88% center}
+.plan-card>div{padding:clamp(18px,1.7vw,26px);flex:1;display:flex;flex-direction:column;gap:12px}
+.plan-card h2{font-size:clamp(1.25rem,1.68vw,1.48rem)}
 .plan-card p,.plan p,.plan dd{color:#43516a;line-height:1.9}
-.plan-card .more{color:var(--brand);font-weight:600;margin-top:auto}
+.plan-card p,.plan-intro p,.service-group dd,.guidance-flow li p{text-wrap:balance}
+.plan-card .more{color:var(--brand);font-weight:600;margin-top:auto;padding-top:4px}
 .plan-card .icon{border:0;padding:0}
 .plan{padding-block:32px 68px}
 .plan-back{display:inline-flex;gap:8px;align-items:center;color:var(--brand);font-weight:600}
@@ -193,17 +196,35 @@ aside .contact{margin-left:auto}
 .plan-back .icon{transform:rotate(180deg)}
 .plan-intro,.plan-section{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-block:42px}
 .plan-intro{padding-top:24px}
-.plan-intro img{height:auto;border-radius:14px}
+.plan-intro img{border-radius:14px}
 .plan h1,.plan h2{font:700 clamp(1.6rem,2.5vw,2.4rem)/1.45 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--deep);margin-bottom:18px}
 .plan-intro p{font-size:1.08rem;margin-bottom:24px}
 .plan-section{border-top:1px solid var(--line);grid-template-columns:3fr 2fr}
-.plan-section h2{font-size:clamp(1.32rem,1.8vw,1.65rem)}
+.plan h2{font-size:clamp(1.32rem,1.8vw,1.65rem)}
 .plan-section p+p,.plan-section dl>div+div{margin-top:16px}
 .plan dt{width:auto;height:auto;font-weight:700;color:var(--ink);margin-bottom:4px}
 .plan .materials{font-size:.94rem;color:var(--brand);padding:14px 18px;background:var(--mist);border-radius:8px;margin-top:20px}
 .plan-section:not(:has(figure)){display:block}
 .plan-section:not(:has(figure)) dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
 .plan-section:not(:has(figure)) dl>div{margin-top:0}
+.service-group,.guidance-flow{border-top:1px solid var(--line);padding-block:36px}
+.service-group h2,.guidance-flow h2{margin-bottom:24px}
+.service-group dl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4%}
+.service-group dt{color:var(--brand);font-size:1.12rem;gap:10px;margin-bottom:9px}
+.service-group dt:before{content:'';width:4px;height:1em;background:#db9b39;border-radius:2px}
+.service-group dd{display:block}
+.service-group ul{list-style:disc;padding-left:1.25em;margin:12px 0 0;color:var(--brand)}
+.guidance-content{display:grid;grid-template-columns:1.25fr 1fr;gap:5%;align-items:start}
+.guidance-flow ol{margin:0;list-style:none;padding:0;counter-reset:stage}
+.guidance-flow li{position:relative;padding-left:46px;counter-increment:stage}
+.guidance-flow li:not(:last-child){padding-bottom:18px}
+.guidance-flow li:before{content:counter(stage,decimal-leading-zero);position:absolute;left:0;top:0;display:grid;place-items:center;width:32px;height:32px;color:var(--brand);background:#e9effa;border-radius:50%;font:700 .88rem/1 Arial,sans-serif}
+.guidance-flow li:not(:last-child):after{content:'';position:absolute;top:32px;bottom:0;left:15px;border-left:2px solid #e9effa}
+.guidance-flow strong{display:block;line-height:32px;color:var(--brand);font-size:1.05rem}
+.guidance-photos{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}
+.guidance-photos figure{margin:0;text-align:center;font-size:.94rem;color:var(--muted)}
+.guidance-photos a{display:block;cursor:zoom-in}
+.guidance-photos img{width:100%;height:auto;border-radius:9px;margin-bottom:6px}
 .manual{margin:0;text-align:center}
 .manual a{display:block;color:var(--brand);font-size:.94rem;font-weight:600}
 .manual a:hover{text-decoration:underline}
@@ -213,6 +234,9 @@ aside .contact{margin-left:auto}
 .yangfan-paths img{aspect-ratio:1.35;object-position:center 87%}
 .plan aside{margin-top:12px}
 @media(max-width:940px){
+ .plan-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guidance-content{grid-template-columns:1fr;gap:28px}
+ .guidance-photos{grid-template-columns:repeat(4,1fr)}
  .plan-intro,.plan-section{gap:28px}
  .plan-intro p{font-size:1rem}
 }
@@ -365,7 +389,19 @@ dialog>p{color:var(--muted);margin-top:6px}
  .services aside{margin-top:0}
  .services h2{font-size:1.35rem}
  .services dt{font-size:1.05rem}
- .plan-card{margin-bottom:0}
+ .plan-catalog{margin:0;grid-template-columns:1fr;gap:18px}
+ .plan-card{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:14px;padding:14px;border-radius:10px}
+ .plan-card img{aspect-ratio:1.18;border-radius:7px}
+ .plan-card img[src="assets/hero.webp"]{object-position:83% center}
+ .plan-card>div{padding:0;gap:6px}
+ .plan-card h2{font-size:clamp(1.06rem,4.65vw,1.27rem)}
+ .plan-card p{font-size:.92rem;line-height:1.65}
+ .plan-card .more{padding-top:3px}
+ .service-group,.guidance-flow{padding-block:24px}
+ .service-group dl{grid-auto-flow:row;gap:18px}
+ .service-group dt{font-size:1.05rem;margin-bottom:5px}
+ .guidance-photos{grid-template-columns:1fr 1fr}
+ .guidance-flow li{padding-left:42px}
  .plan{padding-block:20px 42px}
  .plan-intro,.plan-section,.plan-section:not(:has(figure)) dl{grid-template-columns:1fr;gap:20px;padding-block:24px}
  .plan-section:not(:has(figure)) dl{padding:0}
@@ -398,6 +434,9 @@ dialog>p{color:var(--muted);margin-top:6px}
  footer nav a{padding-block:6px}
  .teacher-links{justify-content:center}
  .teacher-links li{flex:0 0 33.333%}
+ .plan aside{padding:16px 12px;gap:10px}
+ .plan aside .plan-back{gap:4px;font-size:.88rem}
+ .plan aside .contact{padding-inline:10px;letter-spacing:0}
 }
 @media(max-width:380px){
  .credentials{font-size:.82rem}

@@ -41,7 +41,16 @@ const output=server?'dist-server':'dist';
 const special=server||existsSync('server/updates.json')?JSON.parse(readFileSync('server/updates.json','utf8')):[];
 const allUpdates=JSON.parse(readFileSync('updates.json','utf8')).concat(server?special:[]);
 const revision=readFileSync(output+'/index.html','utf8').match(/href="styles\.css(\?v=[\w-]+)"/)[1];
-for(const name of ['index','news','updates','services','teachers','about','qihang','yangfan'])test(name+' 导航、联系信息和本地资源完整',()=>{
+const plans={
+  zhiyuan:{title:'志愿填报服务',items:['文化生志愿填报VIP','艺术生志愿填报VIP','文化生志愿填报一对一','艺术生志愿填报一对一','志愿填报方案制定','志愿填报方案审核']},
+  shengya:{title:'生涯规划服务',items:['生涯规划测评','新高考选科','升学过程管理','大学生考研保研','心理辅导','出国深造']},
+  zizhu:{title:'自主选拔服务',items:['强基计划','综合评价','高校专项计划','港澳升学','中外合作办学']},
+  jiuye:{title:'就业指导服务',items:['国家电网','国家烟草','机场铁路','选调生就业','企事业单位','军队文职']},
+  qihang:{title:'启航计划-初高中陪跑',manuals:3},
+  yangfan:{title:'扬帆计划-大学陪跑',manuals:3}
+};
+const planIds=Object.keys(plans);
+for(const name of ['index','news','updates','services','teachers','about',...planIds])test(name+' 导航、联系信息和本地资源完整',()=>{
   const html=readFileSync(output+'/'+name+'.html','utf8');
   assert.doesNotMatch(html,/13637493290/);
   assert.equal(html.match(/<h1\b/g)?.length,1);
@@ -59,17 +68,10 @@ for(const name of ['index','news','updates','services','teachers','about','qihan
       ['index.html'+revision,'首页'],['news.html'+revision,'高考资讯'],['updates.html'+revision,'公司动态'],['services.html'+revision,'产品与服务'],['teachers.html'+revision,'师资力量'],['about.html'+revision,'关于我们']]);
   }
   assert.equal(html.match(/aria-current="page"/g)?.length,1);
-  const active=['qihang','yangfan'].includes(name)?'services':name;
+  const active=planIds.includes(name)?'services':name;
   assert.ok(navs[0][1].includes('href="'+active+'.html'+revision+'" aria-current="page"'));
-  if(name==='services') assert.match(html,/<h1>产品与服务<\/h1>[\s\S]*启航计划-初高中陪跑[\s\S]*扬帆计划-大学陪跑[\s\S]*高中升学规划[\s\S]*大学发展规划/);
-  if(active==='services' && name!==active){
-    assert.ok(readFileSync(output+'/services.html','utf8').includes('href="'+name+'.html'+revision+'"'));
-    assert.ok(html.includes('href="services.html'+revision+'"'));
-    assert.equal(html.match(/<figure class="manual /g)?.length,3);
-    assert.match(html,/咨询(?:启航|扬帆)计划/);
-  }
   if(name==='teachers') assert.match(html,/<h1>师资力量<\/h1>/);
-  // 备案期间不恢复业务入口。资讯原题可以提及相关主题，卡片只能跳到已核对的原文。
+  // 服务详情从产品与服务栏目进入。首页不恢复旧业务入口，资讯卡片只链接到已核对的原文。
   assert.doesNotMatch(html,/\/zhaopin\/|#admissions|#positions|class="wrap paths"/);
   for(const [link] of html.matchAll(/<(a|button)\b[^>]*>[\s\S]*?<\/\1>/g)){
     if(link.startsWith('<a class="story" ')){
@@ -79,6 +81,7 @@ for(const name of ['index','news','updates','services','teachers','about','qihan
     }
   }
   if(name==='index'){
+    for(const id of planIds)assert.ok(!html.includes('href="'+id+'.html'),id);
     const hero=html.match(/<section class="hero">([\s\S]*?)<\/section>/)[1];
     assert.deepEqual([...hero.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['news.html'+revision,'about.html'+revision]);
     assert.doesNotMatch(hero,/aria-roledescription="轮播图"|class="slide\b/);
@@ -107,6 +110,49 @@ for(const name of ['index','news','updates','services','teachers','about','qihan
   assert.equal(company.email,email);
   assert.equal(company.telephone,'+8618692259509');
   assert.equal(company.address.addressRegion+company.address.addressLocality+company.address.streetAddress,address);
+});
+test('产品与服务保留两阶段规划概览，六张卡片链接到对应详情页',()=>{
+  const html=readFileSync(output+'/services.html','utf8');
+  assert.match(html,/<h1>产品与服务<\/h1>[\s\S]*高中升学规划[\s\S]*大学发展规划/);
+  const cards=html.match(/<a\b[^>]*class="[^"]*\bplan-card\b[^"]*"[^>]*>[\s\S]*?<\/a>/g)??[];
+  assert.equal(cards.length,planIds.length);
+  for(const [i,id] of planIds.entries()){
+    const card=cards[i];
+    assert.ok(card.includes('id="'+id+'"') && card.includes('href="'+id+'.html'+revision+'"'),id);
+    assert.ok(card.includes('<h2>'+plans[id].title+'</h2>'),id);
+  }
+});
+for(const [id,{title,items=[],manuals}] of Object.entries(plans))test(title+' 详情、返回链接和咨询按钮完整',()=>{
+  const html=readFileSync(output+'/'+id+'.html','utf8');
+  const main=html.match(/<main>([\s\S]*?)<\/main>/)[1];
+  assert.ok(main.includes('<h1>'+title+'</h1>'));
+  const text=main.replace(/<[^>]*>|\s/g,'');
+  for(const item of items)assert.ok(text.includes(item),item);
+  if(manuals)assert.equal(main.match(/<figure class="manual /g)?.length,manuals);
+  const back=main.match(/<a class="plan-back"[^>]*>[\s\S]*?<\/a>/g)??[];
+  assert.equal(back.length,2);
+  for(const link of back)assert.ok(link.includes('href="services.html'+revision+'"') && link.includes('返回产品与服务'));
+  const buttons=main.match(/<button\b[^>]*data-contact[^>]*>[\s\S]*?<\/button>/g)??[];
+  assert.equal(buttons.length,2);
+  for(const button of buttons)assert.ok(button.includes('咨询'+title.split('-')[0]));
+});
+test('志愿填报的九步流程和八张现场照片可查看',()=>{
+  const html=readFileSync(output+'/zhiyuan.html','utf8');
+  const steps=html.match(/<ol\b[^>]*>([\s\S]*?)<\/ol>/)?.[1]??'';
+  assert.deepEqual([...steps.matchAll(/<li><strong>(.*?)<\/strong>/g)].map(m=>m[1]),
+    ['初次沟通','生涯测评','过程服务','路径推荐','模拟预案','知分填报','填报审核','录取跟踪','入学辅导']);
+  const gallery=html.match(/<(\w+)\b[^>]*class="[^"]*\bguidance-photos\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/)?.[2]??'';
+  const figures=gallery.match(/<figure\b[\s\S]*?<\/figure>/g)??[];
+  assert.equal(figures.length,8);
+  const links=new Set();
+  for(const figure of figures){
+    const url=figure.match(/<a\b[^>]*href="(assets\/[^"]+)"[^>]*>\s*<img\b/)?.[1];
+    assert.ok(url,'现场照片缺少大图链接');
+    assert.ok(figure.includes('src="'+url+'"'));
+    assert.match(figure,/<figcaption>[^<]+<\/figcaption>/);
+    links.add(url);
+  }
+  assert.equal(links.size,8);
 });
 test('公司动态单独按日期倒序展示，首页只显示最近三条并链接到栏目页',()=>{
   const updates=allUpdates.slice().sort((a,b)=>b.date.localeCompare(a.date));
