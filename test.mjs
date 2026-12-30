@@ -164,7 +164,7 @@ test('服务文案不限定湖南，学校和导师头衔保留原名',()=>{
     const html=readFileSync(output+'/'+file+'.html','utf8');
     const description=html.match(/<meta name="description" content="([^"]+)"/)[1];
     assert.doesNotMatch(description,/湖南|省内/);
-    for(const [section] of html.matchAll(/<section class="(?:hero|about-panel|wrap profile split|wrap stages)"[\s\S]*?<\/section>|<div class="bio">[\s\S]*?<\/div>/g)){
+    for(const [section] of html.matchAll(/<section class="(?:hero|about-panel|wrap stages)"[\s\S]*?<\/section>|<div class="bio">[\s\S]*?<\/div>/g)){
       assert.doesNotMatch(section,/湖南(?!省大学生创业导师)|省内|本省/);
     }
   }
@@ -176,13 +176,16 @@ test('首页和公司介绍可访问师资力量，关于我们展示两阶段�
   for(const name of ['index','about']){
     const main=readFileSync(output+'/'+name+'.html','utf8').match(/<main>([\s\S]*?)<\/main>/)[1];
     assert.ok(main.includes('href="teachers.html'+revision+'">认识我们的老师'));
-    assert.match(main,/教育咨询行业八年/);
-    assert.match(main,/湖南省大学生创业导师/);
+    if(name==='index'){
+      assert.match(main,/教育咨询行业八年/);
+      assert.match(main,/湖南省大学生创业导师/);
+    }
   }
   const about=readFileSync(output+'/about.html','utf8');
   assert.match(about,/高中阶段[\s\S]*高一[\s\S]*高二[\s\S]*高三[\s\S]*大学阶段[\s\S]*考研或保研[\s\S]*考公、考编/);
-  assert.match(about,/高考报名地的招生政策[\s\S]*投档数据和历年录取位次/);
-  assert.match(about,/不作保底录取承诺/);
+  const profile=about.match(/<section class="wrap profile">([\s\S]*?)<\/section>/)[1];
+  assert.match(profile,/<h3>服务<\/h3>[\s\S]*三大专项计划[\s\S]*考研保研[\s\S]*<h3>资质<\/h3>[\s\S]*湖南师范大学应用心理硕博实习实践基地[\s\S]*国家高新技术企业[\s\S]*<h3>实力<\/h3>[\s\S]*湖南长沙总部[\s\S]*报效祖国/);
+  assert.doesNotMatch(profile,/教育咨询行业八年|高考报名地的招生政策|不作保底录取承诺/);
   const culture=about.match(/<section class="culture">([\s\S]+?)<\/section>/)[1];
   assert.deepEqual([...culture.matchAll(/<dt>(.+?)<\/dt><dd>(.+?)<\/dd>/g)].map(m=>m.slice(1)),[
     ['理念','打破升学就业信息壁垒，用专业赋能成长。'],

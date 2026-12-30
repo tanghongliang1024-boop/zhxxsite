@@ -13,7 +13,7 @@ const files = {
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-9-services-1'+(server?'-report-4':'');
+const revision = 'nav-9-services-1-about-1'+(server?'-report-4':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -275,12 +275,22 @@ const services = banner('产品与服务','PRODUCTS &amp; SERVICES','study')+`
  <button class="contact" data-contact>联系我们</button></aside>
 </div>`;
 const about = banner('关于我们','ABOUT US','city')+`
-<section class="wrap profile split">
- <div>${sectionHeading('公司介绍','INTRODUCTION')}${intro}
- <p>指导高考志愿填报时，我们先核对高考报名地的招生政策，再结合官方公布的投档数据和历年录取位次，帮助考生筛选院校和专业。提供央国企就业指导时，我们对照官方招录标准，逐一说明岗位要求和准备方向。</p>
- <p>我们结合学生的兴趣、能力、家庭需求与行业前景提出建议，说明依据和风险。不套用模板，不盲目追逐热门专业，不夸大宣传，也不作保底录取承诺。</p>
- ${teamLink}</div>
+<section class="wrap profile">
+ ${sectionHeading('公司介绍','INTRODUCTION')}
+ <div class="profile-service">
+  <h3>服务</h3>
+  <p>智荟潇湘成立以来，一直秉承着“专业、诚信、温暖、成长”的核心价值观，致力于为青少年提供科学专业的生涯规划服务，并以此为核心，拓展出多元化的青少年升学咨询服务产品，囊括新高考选科、志愿填报指导、三大专项计划、综合评价、强基计划、港澳升学、艺术高考、高职单招、定向培养军士、中外合作办学、出国留学、大学生涯规划营、大学生陪跑计划、考研保研等升学规划服务。</p>
+ </div>
  <img class="river" src="assets/study.webp" alt="图书馆里的学习场景插图">
+ <div class="profile-row">
+  <h3>资质</h3>
+  <p>智荟潇湘拥有一支专业素养深厚、咨询经验丰富、学历层次顶尖的专业团队，已帮助上万名青少年实现升学理想，不仅成为湖南师范大学应用心理硕博实习实践基地、湖北工业大学国际学院湖南省招生中心，还被评选为中国网教育升学规划论坛副会长单位、新高考规划行业联盟常务委员（主席）单位、国家高新技术企业、中国经济促进会教育发展委员会副主任单位。</p>
+ </div>
+ <div class="profile-row">
+  <h3>实力</h3>
+  <p>除了湖南长沙总部外，还在河北、湖北、陕西、江西、怀化、衡阳、湘潭等地成立了子公司。在未来，智荟潇湘将运用最专业的生涯发展理念和咨询培训体系，影响更多的中国青少年，帮助他们在喜欢和擅长的领域发挥出最大的潜能，引领他们发挥出最大的能量，成长为国之栋梁，服务社会，报效祖国。</p>
+ </div>
+ ${teamLink}
 </section>
 <section class="wrap stages" aria-label="不同阶段的规划服务">
  <div><h2>${icon('book')}高中阶段</h2>
