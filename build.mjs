@@ -13,7 +13,7 @@ const files = {
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-7'+(server?'-report-1':'');
+const revision = 'nav-8'+(server?'-report-1':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -193,8 +193,8 @@ function teacherProfile({id,name,role,focus,credentials,bio,motto}){
    </div>
    <ul class="credentials" aria-label="学历与资历">${credentials.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
    <h3>${esc(focus)}</h3>
-   <p class="bio">${esc(bio)}</p>
-   <blockquote aria-label="服务理念">${esc(motto)}</blockquote>
+   <div class="bio">${bio.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+   ${motto?`<blockquote aria-label="服务理念">${esc(motto)}</blockquote>`:''}
  </article>`;
 }
 const team = banner('师资力量','OUR TEAM','campus')+`

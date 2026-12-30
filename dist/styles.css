@@ -1,4 +1,4 @@
-@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-7) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-8) format('woff2');font-weight:800;font-display:swap}
 :root{
  --brand:#2b3c74;--deep:#182961;--ink:#182645;--muted:#5f6d86;
  --button-face:#fff;--mist:#f3f6fc;--line:#e1e7f1;--bar:86px;
@@ -141,6 +141,9 @@ aside .contact{margin-left:auto}
   .teacher{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
   .credentials{align-content:center}
  }
+ .teacher:last-child:nth-child(odd){display:grid;grid-area:auto/1/auto/-1;grid-template-columns:25% 1fr;grid-template-rows:repeat(4,auto);column-gap:var(--pad);padding:0 var(--pad) 0 0}
+ .teacher:last-child:nth-child(odd) .teacher-top{grid-row:1/-1;flex-direction:column;justify-content:center;text-align:center;margin:0;padding:24px 16px;border-radius:15px 0 0 15px}
+ .teacher:last-child:nth-child(odd) > :last-child{margin-bottom:24px}
 }
 .teacher-top{display:flex;align-items:center;gap:clamp(20px,2vw,32px);margin-inline:calc(-1 * var(--pad));padding:24px var(--pad);border-radius:15px 15px 0 0;background:linear-gradient(115deg,#e2edff,#f5f8ff 80%);color:var(--brand)}
 .teacher-photo{flex:none;width:clamp(108px,9vw,128px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;box-shadow:0 0 0 3px white,0 5px 16px #183c7726}
@@ -148,9 +151,11 @@ aside .contact{margin-left:auto}
 .teacher-top p{font-size:.94rem;margin-top:7px;letter-spacing:.035em}
 .credentials{list-style:none;display:flex;gap:6px 17px;padding:0;flex-wrap:wrap;color:#4c6082;font-size:.9rem;margin:22px 0}
 .credentials li{display:flex;align-items:center;gap:7px}
-.credentials li:before{content:"";width:5px;height:5px;background:#709ad1;border-radius:50%}
+.credentials li:before{content:"";flex:none;width:5px;height:5px;background:#709ad1;border-radius:50%}
 .teacher h3{font-size:1.125rem;letter-spacing:.025em;padding-top:20px;border-top:1px solid var(--line)}
 .bio{color:#495975;line-height:1.95;margin:8px 0 24px}
+.bio p+p{margin-top:10px}
+.bio:last-child{margin-bottom:0}
 .teacher blockquote{position:relative;margin:auto 0 0;padding-left:32px;font-size:1.05rem;font-weight:600;color:var(--brand)}
 .teacher blockquote:before{content:"“";position:absolute;left:0;top:-.1em;font:700 3rem/1 Georgia,serif;color:#779ad0}
 
@@ -218,7 +223,7 @@ dialog>p{color:var(--muted);margin-top:6px}
  .foot-top{align-items:start;flex-direction:column;gap:20px}
  .profiles{grid-template-columns:1fr}
  .teacher-links{display:flex;list-style:none;flex-wrap:wrap;padding:0;margin:0 0 22px;background:var(--mist);border-radius:9px}
- .teacher-links li{flex:1;text-align:center}
+ .teacher-links li{flex:1 0 auto;text-align:center;white-space:nowrap}
  .teacher-links a{display:block;padding:13px 0;color:var(--brand);font-weight:600}
  .teacher:target{border-color:#88a9dc}
 }
@@ -292,7 +297,7 @@ dialog>p{color:var(--muted);margin-top:6px}
  .teacher-photo{width:clamp(74px,23vw,104px);border-radius:8px}
  .teacher-top p,.credentials{font-size:.86rem}
  .credentials{gap:6px 13px;margin:17px 0}
- .teacher h3{padding-top:15px;font-size:1.06rem}
+ .teacher h3{padding-top:15px;font-size:1.06rem;text-wrap:balance}
  .bio{margin-bottom:18px;font-size:.96rem;line-height:1.9}
  .teacher blockquote{font-size:.975rem;padding-left:25px}
  .teacher blockquote:before{font-size:2.4rem}
@@ -313,7 +318,12 @@ dialog>p{color:var(--muted);margin-top:6px}
  dt{font-size:.875rem}
  dd{justify-content:space-between}
 }
+@media(max-width:450px){
+ .teacher-links{justify-content:center}
+ .teacher-links li{flex:0 0 33.333%}
+}
 @media(max-width:380px){
+ .credentials{font-size:.82rem}
  .teacher-top p{font-size:.82rem;letter-spacing:0}
  .wechat-info{flex-direction:column;align-self:center;text-align:center}
  header .brand img{width:43vw}

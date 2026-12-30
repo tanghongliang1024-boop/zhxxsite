@@ -153,7 +153,7 @@ test('服务文案不限定湖南，学校和导师头衔保留原名',()=>{
     const html=readFileSync(output+'/'+file+'.html','utf8');
     const description=html.match(/<meta name="description" content="([^"]+)"/)[1];
     assert.doesNotMatch(description,/湖南|省内/);
-    for(const [section] of html.matchAll(/<section class="(?:hero|about-panel|wrap profile split|wrap stages)"[\s\S]*?<\/section>|<p class="bio">.*?<\/p>/g)){
+    for(const [section] of html.matchAll(/<section class="(?:hero|about-panel|wrap profile split|wrap stages)"[\s\S]*?<\/section>|<div class="bio">[\s\S]*?<\/div>/g)){
       assert.doesNotMatch(section,/湖南(?!省大学生创业导师)|省内|本省/);
     }
   }
@@ -180,9 +180,9 @@ test('首页和公司介绍可访问师资力量，关于我们展示两阶段�
     ['愿景','不辜负每一份家庭的信任与学子的逐梦之心！']
   ]);
 });
-test('四位老师的照片按姓名和资料编号对应，图片文件各不相同',()=>{
+test('五位老师的照片按姓名和资料编号对应，图片文件各不相同',()=>{
   const team=readFileSync(output+'/teachers.html','utf8');
-  const portraits={datang:'大唐老师',chenyan:'陈妍老师',chenxiao:'陈晓老师',tantan:'谭谭老师'};
+  const portraits={datang:'大唐老师',chenyan:'陈妍老师',chenxiao:'陈晓老师',tantan:'谭谭老师',tanghongliang:'唐洪亮老师'};
   const images=[];
   const profiles=[...team.matchAll(/<article class="teacher" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
   assert.deepEqual(profiles.map(m=>m[1]),Object.keys(portraits));
@@ -199,11 +199,11 @@ test('四位老师的照片按姓名和资料编号对应，图片文件各不�
     images.push(bytes);
   }
 });
-test('四位老师的姓名、资历、介绍、服务理念和姓名跳转逐一对应',()=>{
+test('老师的称号、资历、分段介绍、服务理念和姓名跳转逐一对应',()=>{
   const team=readFileSync(output+'/teachers.html','utf8');
   const teachers=JSON.parse(readFileSync('teachers.json','utf8'));
   const profiles=team.match(/<article class="teacher"[\s\S]*?<\/article>/g);
-  assert.deepEqual(teachers.map(t=>t.name),['大唐老师','陈妍老师','陈晓老师','谭谭老师']);
+  assert.deepEqual(teachers.map(t=>t.role),['智荟潇湘高级讲师','智荟潇湘优秀讲师','智荟潇湘优秀讲师','智荟潇湘优秀讲师','智荟潇湘技术专家']);
   assert.equal(new Set(teachers.map(t=>t.id)).size,teachers.length);
   assert.equal(profiles.length,teachers.length);
   assert.doesNotMatch(team,/undefined/);
@@ -211,10 +211,15 @@ test('四位老师的姓名、资历、介绍、服务理念和姓名跳转逐�
     assert.ok(team.includes(`href="#${id}">${name}</a>`));
     assert.ok(profiles[i].includes(`id="${id}"`));
     assert.equal(credentials.length,i===0?6:4);
-    for(const item of [name,role,...credentials,focus,bio,motto]){
+    assert.deepEqual([...profiles[i].matchAll(/<blockquote [^>]+>(.*?)<\/blockquote>/g)].map(m=>m[1]),id==='tanghongliang'?[]:[motto]);
+    for(const item of [name,role,...credentials,focus,...bio.split('\n')]){
       assert.ok(item && profiles[i].includes('>'+item+'<'),name+' '+item);
     }
   });
+  const tang=teachers.find(t=>t.id==='tanghongliang');
+  assert.ok(tang.credentials.includes('大学本科'));
+  assert.match(tang.bio,/参与并主导国家“863计划”[^。]*大型互联网软件研发/);
+  assert.match(tang.bio,/优秀员工代表受到中央领导的亲切接见/);
 });
 for(const name of ['index','news'])test(name+' 资讯保留日期与原文链接，不显示公众号或百家号来源',()=>{
   const html=readFileSync(output+'/'+name+'.html','utf8');
