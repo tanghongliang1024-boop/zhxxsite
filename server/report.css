@@ -4,11 +4,7 @@
 .report-back{display:inline-flex;align-items:center;gap:9px;color:var(--brand);font-weight:600}
 .report-back .icon{transform:rotate(180deg)}
 .report-back:hover{text-decoration:underline}
-.report h1{font:700 clamp(1.45rem,2.45vw,2.125rem)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.02em;color:var(--deep);text-wrap:balance;margin:24px 0 14px}
-.report h1 span{display:inline-block;max-width:100%}
-@media(max-width:390px){
- .report h1:has(span){font-size:clamp(1.2rem,6vw,1.45rem)}
-}
+.report h1{font:700 clamp(1.45rem,2.45vw,2.125rem)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.02em;color:var(--deep);text-wrap:wrap;margin:24px 0 14px}
 .report time{color:var(--muted);font-size:.94rem;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:24px}
 .report p{line-height:2;font-size:clamp(1rem,1.4vw,1.14rem);margin-block:16px;text-wrap:pretty}
 .report figure{margin:0}
