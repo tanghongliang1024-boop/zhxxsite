@@ -41,8 +41,9 @@ const output=server?'dist-server':'dist';
 const special=server||existsSync('server/updates.json')?JSON.parse(readFileSync('server/updates.json','utf8')):[];
 const allUpdates=JSON.parse(readFileSync('updates.json','utf8')).concat(server?special:[]);
 const revision=readFileSync(output+'/index.html','utf8').match(/href="styles\.css(\?v=[\w-]+)"/)[1];
-for(const name of ['index','news','updates','services','teachers','about'])test(name+' 导航、联系信息和本地资源完整',()=>{
+for(const name of ['index','news','updates','services','teachers','about','qihang','yangfan'])test(name+' 导航、联系信息和本地资源完整',()=>{
   const html=readFileSync(output+'/'+name+'.html','utf8');
+  assert.doesNotMatch(html,/13637493290/);
   assert.equal(html.match(/<h1\b/g)?.length,1);
   assert.equal(html.split('src="assets/logo.png"').length-1,2);
   assert.match(html,/<meta name="theme-color" content="#2b3c74">/);
@@ -58,8 +59,15 @@ for(const name of ['index','news','updates','services','teachers','about'])test(
       ['index.html'+revision,'首页'],['news.html'+revision,'高考资讯'],['updates.html'+revision,'公司动态'],['services.html'+revision,'产品与服务'],['teachers.html'+revision,'师资力量'],['about.html'+revision,'关于我们']]);
   }
   assert.equal(html.match(/aria-current="page"/g)?.length,1);
-  assert.ok(navs[0][1].includes('href="'+name+'.html'+revision+'" aria-current="page"'));
+  const active=['qihang','yangfan'].includes(name)?'services':name;
+  assert.ok(navs[0][1].includes('href="'+active+'.html'+revision+'" aria-current="page"'));
   if(name==='services') assert.match(html,/<h1>产品与服务<\/h1>[\s\S]*启航计划-初高中陪跑[\s\S]*扬帆计划-大学陪跑[\s\S]*高中升学规划[\s\S]*大学发展规划/);
+  if(active==='services' && name!==active){
+    assert.ok(readFileSync(output+'/services.html','utf8').includes('href="'+name+'.html'+revision+'"'));
+    assert.ok(html.includes('href="services.html'+revision+'"'));
+    assert.equal(html.match(/<figure class="manual /g)?.length,3);
+    assert.match(html,/咨询(?:启航|扬帆)计划/);
+  }
   if(name==='teachers') assert.match(html,/<h1>师资力量<\/h1>/);
   // 备案期间不恢复业务入口。资讯原题可以提及相关主题，卡片只能跳到已核对的原文。
   assert.doesNotMatch(html,/\/zhaopin\/|#admissions|#positions|class="wrap paths"/);
@@ -88,16 +96,16 @@ for(const name of ['index','news','updates','services','teachers','about'])test(
   assert.equal(html.split('href="mailto:'+email+'"').length-1,contactBlocks+1);
   assert.equal(html.split('data-copy="'+email+'"').length-1,contactBlocks);
   assert.equal(html.split('>'+email+'</a>').length-1,contactBlocks+1);
-  assert.equal(html.match(/href="tel:13637493290"/g)?.length,contactBlocks+1+(name==='services'?1:0));
-  assert.equal(html.match(/data-copy="13637493290"/g)?.length,contactBlocks);
-  assert.match(html,/<footer>[\s\S]*?咨询电话　13637493290<\/a>/);
+  assert.equal(html.match(/href="tel:18692259509"/g)?.length,contactBlocks+1+(name==='services'?1:0));
+  assert.equal(html.match(/data-copy="18692259509"/g)?.length,contactBlocks);
+  assert.match(html,/<footer>[\s\S]*?咨询电话　18692259509<\/a>/);
   for(const [,file] of html.matchAll(/(?:src|href)="([^":]+)"/g)){
     if(file.startsWith('#'))assert.ok(html.includes('id="'+file.slice(1)+'"'),file);
     else assert.ok(existsSync(output+'/'+file.split('?')[0]),file);
   }
   const company = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   assert.equal(company.email,email);
-  assert.equal(company.telephone,'+8613637493290');
+  assert.equal(company.telephone,'+8618692259509');
   assert.equal(company.address.addressRegion+company.address.addressLocality+company.address.streetAddress,address);
 });
 test('公司动态单独按日期倒序展示，首页只显示最近三条并链接到栏目页',()=>{

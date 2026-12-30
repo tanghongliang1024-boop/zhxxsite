@@ -6,14 +6,14 @@ const company = '长沙智荟潇湘教育咨询有限公司';
 const brand = '智荟潇湘教育';
 const address = '湖南省长沙市天心区友谊路尚都国际2a栋27楼智荟潇湘';
 const email = '739597371@qq.com';
-const phone = '13637493290';
+const phone = '18692259509';
 const files = {
   '首页':'index.html', '高考资讯':'news.html', '公司动态':'updates.html', '产品与服务':'services.html', '师资力量':'teachers.html', '关于我们':'about.html'
 };
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-9-services-2-about-1'+(server?'-report-4':'');
+const revision = 'nav-9-services-3-about-1'+(server?'-report-4':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -218,89 +218,141 @@ const team = banner('师资力量','OUR TEAM','campus')+`
  <aside>${icon('message')}<div>想和老师聊聊选科、择校或求职计划？可以致电或通过微信公众号联系我们。</div>
  <button class="contact" data-contact>联系老师</button></aside>
 </div>`;
-const qihang = `<section class="plan" id="qihang" aria-labelledby="qihang-title">
- <div>
-  <h2 id="qihang-title">启航计划-初高中陪跑</h2>
-  <p>面向希望改善考试成绩或排名、调整学习习惯和方法、学会管理时间的初高中学生，也为亲子沟通遇到困难的家庭提供指导。</p>
-  <button class="contact" data-contact>${icon('support')}咨询启航计划</button>
- </div>
- <div>
-  <details>
-   <summary><span>初次沟通与评估</span>${icon('more')}</summary>
-   <p>规划师先与家长沟通，了解学生近三次考试的成绩和日常学习状态。沟通可在线上或线下进行。</p>
-   <p>学生填写个人档案，梳理学业困难。规划师结合生涯测评，和学生一起了解兴趣、优势与学习动力，选出最需要先解决的问题，制定个性化辅导计划。</p>
-   <p class="materials">配套资料包括学生手册、学业困难检核表、生涯测评报告和个性化辅导计划。</p>
-  </details>
-  <details>
-   <summary><span>学习方法与心理支持</span>${icon('more')}</summary>
-   <dl>
-    <div><dt>目标与时间管理</dt><dd>把升学目标拆成学期目标、阶段任务和每日安排。针对拖延、分心等情况，先选一两个容易改善的环节，练习按计划完成任务。</dd></div>
-    <div><dt>预习、听课与复习</dt><dd>预习时标出疑问，上课用康奈尔笔记法或思维导图记录重点，课后通过主动回忆和分散练习巩固知识。</dd></div>
-    <div><dt>学科诊断与考试复盘</dt><dd>整理错题、分析失分原因，结合月考的得分情况、时间分配和答题策略，找出薄弱知识点，安排针对性练习。</dd></div>
-    <div><dt>考前情绪与人际沟通</dt><dd>通过呼吸调节和放松练习缓解考试紧张。练习倾听、表达和处理同伴冲突，帮助家长与孩子改善沟通，必要时组织家庭会议。</dd></div>
-   </dl>
-   <p class="materials">配套资料包括目标管理表、学习计划表、笔记与错题模板、学科诊断报告和月考总结报告。</p>
-  </details>
-  <details>
-   <summary><span>每日记录、每周和每月复盘</span>${icon('more')}</summary>
-   <dl>
-    <div><dt>每天</dt><dd>学生完成当天的学习任务，记录完成情况和遇到的问题，及时反馈。</dd></div>
-    <div><dt>每周</dt><dd>规划师与学生回顾学习进度，针对困难调整学习方法和安排，共同确定下周目标。</dd></div>
-    <div><dt>每月</dt><dd>回顾目标完成情况和学习方法的实际效果，明确下个月的重点任务和改进方向。</dd></div>
-   </dl>
-   <p class="materials">配套资料包括每日学习情况表、周计划与复盘表和月度沟通总结报告。</p>
-  </details>
- </div>
-</section>`;
-const yangfan = `<section class="plan" id="yangfan" aria-labelledby="yangfan-title">
- <div>
-  <h2 id="yangfan-title">扬帆计划-大学陪跑</h2>
-  <p>从大一入学开始，规划师和学生一起梳理专业课程、学分要求和绩点目标，安排每学期的学习任务。随着兴趣和目标逐渐明确，再选择保研、考研、留学或就业方向。</p>
-  <button class="contact" data-contact>${icon('support')}咨询扬帆计划</button>
- </div>
- <div>
-  <details>
-   <summary><span>大一学业托管与校园适应</span>${icon('more')}</summary>
-   <dl>
-    <div><dt>入学规划</dt><dd>结合学生的兴趣、专业和升学就业意向，解读本科培养方案，明确毕业学分、必修与选修要求、绩点和综合测评规则。</dd></div>
-    <div><dt>课程与绩点</dt><dd>根据课程难度、学分和考试方式制定每周学习计划。通过高等数学同步精讲、英语和数学答疑以及一对一辅导，帮助学生掌握课程重点。</dd></div>
-    <div><dt>学习跟进</dt><dd>跟进作业完成情况和课程进度，及时提醒学生调整安排。每月通过微信或电话向家长反馈学习情况，学期末与学生、家长一起复盘成绩，安排假期任务。</dd></div>
-   </dl>
-   <p class="materials">校园适应指导包括宿舍关系、学习压力和专业适应等问题。</p>
-  </details>
-  <details>
-   <summary><span>英语、证书、竞赛与科研</span>${icon('more')}</summary>
-   <dl>
-    <div><dt>语言与证书</dt><dd>根据班型安排大学英语四级、外刊精读或雅思课程。结合专业方向筛选证书，规划普通话、计算机等级考试等备考任务。</dd></div>
-    <div><dt>竞赛与科研</dt><dd>结合专业、时间投入和发展目标选择竞赛，了解报名和组队要求。指导学生联系导师、了解课题组，学习文献检索、论文选题、写作和学术规范。</dd></div>
-    <div><dt>成长档案</dt><dd>整理成绩单、证书、奖项和实践经历。结合学生的兴趣和时间安排，分析参加班委、学生会或社团工作的选择。</dd></div>
-   </dl>
-  </details>
-  <details>
-   <summary><span>学业托管班型与专项辅导</span>${icon('more')}</summary>
-   <dl>
-    <div><dt>大一学业托管 A 班、B 班</dt><dd>A 班提供 20 节绩点一对一辅导，B 班提供 30 节，每节 45 分钟。B 班另有论文写作进阶课程和竞赛课十选一。</dd></div>
-    <div><dt>转专业专项班</dt><dd>核对目标专业的成绩门槛、考试、面试和材料要求，指导申请流程，安排笔试辅导和模拟面试，由专属学管师跟进答疑。</dd></div>
-    <div><dt>中外合作班（4+0）</dt><dd>提供英语四级、外刊精读和雅思听、说、读、写课程。</dd></div>
-    <div><dt>留学班</dt><dd>提供雅思系统课程和 10 节雅思一对一辅导，每节 45 分钟，另有实习申请和志愿服务活动指导。</dd></div>
-   </dl>
-   <p class="materials">三个专项班均提供 30 节绩点一对一辅导，每节 45 分钟。需要现场指导的实操类课程，如声乐、表演、美术、体育等，不提供绩点一对一辅导。</p>
-  </details>
-  <details>
-   <summary><span>保研、考研、留学与就业</span>${icon('more')}</summary>
-   <dl>
-    <div><dt>保研</dt><dd>可从大一、大二或大三开始规划，围绕学业成绩、科研和竞赛经历准备夏令营、预推免和九月推免。</dd></div>
-    <div><dt>考研</dt><dd>提供公共课、专业课学习指导，按需求制定备考计划，并安排复试和调剂辅导。</dd></div>
-    <div><dt>留学</dt><dd>围绕申请目标规划语言学习、科研和实践经历，指导学生准备申请材料。</dd></div>
-    <div><dt>就业</dt><dd>大一、大二侧重行业与岗位探索，大三、大四及研究生阶段可按求职目标安排简历优化、网申、笔试和模拟面试辅导。</dd></div>
-   </dl>
-  </details>
- </div>
-</section>`;
+const qihang = {
+ id: 'qihang',
+ title: '启航计划-初高中陪跑',
+ alt: '中学生与老师一起讨论学习计划',
+ summary: '从学习习惯、时间管理到考试复盘，陪伴初高中学生建立自己的学习计划。',
+ intro: '面向希望改善考试成绩或排名、调整学习习惯和方法、学会管理时间的初高中学生，也为亲子沟通遇到困难的家庭提供指导。',
+ sections: [
+  {
+   heading: '初次沟通与评估',
+   figure: ['qihang-topics', '中学生常见的十二个学习难题'],
+   body: `
+    <p>规划师先与家长沟通，了解学生近三次考试的成绩和日常学习状态。沟通可在线上或线下进行。</p>
+    <p>学生填写个人档案，梳理学业困难。规划师结合生涯测评，和学生一起了解兴趣、优势与学习动力，选出最需要先解决的问题，制定个性化辅导计划。</p>
+    <p class="materials">配套资料包括学生手册、学业困难检核表、生涯测评报告和个性化辅导计划。</p>
+   `
+  },
+  {
+   heading: '学习方法与心理支持',
+   figure: ['qihang-process', '初次沟通与学习辅导流程'],
+   body: `
+    <dl>
+     <div><dt>目标与时间管理</dt><dd>把升学目标拆成学期目标、阶段任务和每日安排。针对拖延、分心等情况，先选一两个容易改善的环节，练习按计划完成任务。</dd></div>
+     <div><dt>预习、听课与复习</dt><dd>预习时标出疑问，上课用康奈尔笔记法或思维导图记录重点，课后通过主动回忆和分散练习巩固知识。</dd></div>
+     <div><dt>学科诊断与考试复盘</dt><dd>整理错题、分析失分原因，结合月考的得分情况、时间分配和答题策略，找出薄弱知识点，安排针对性练习。</dd></div>
+     <div><dt>考前情绪与人际沟通</dt><dd>通过呼吸调节和放松练习缓解考试紧张。练习倾听、表达和处理同伴冲突，帮助家长与孩子改善沟通，必要时组织家庭会议。</dd></div>
+    </dl>
+    <p class="materials">配套资料包括目标管理表、学习计划表、笔记与错题模板、学科诊断报告和月考总结报告。</p>
+   `
+  },
+  {
+   heading: '每日记录、每周和每月复盘',
+   figure: ['qihang-followup', '月考总结与日常跟踪辅导'],
+   body: `
+    <dl>
+     <div><dt>每天</dt><dd>学生完成当天的学习任务，记录完成情况和遇到的问题，及时反馈。</dd></div>
+     <div><dt>每周</dt><dd>规划师与学生回顾学习进度，针对困难调整学习方法和安排，共同确定下周目标。</dd></div>
+     <div><dt>每月</dt><dd>回顾目标完成情况和学习方法的实际效果，明确下个月的重点任务和改进方向。</dd></div>
+    </dl>
+    <p class="materials">配套资料包括每日学习情况表、周计划与复盘表和月度沟通总结报告。</p>
+   `
+  }
+ ]
+};
+const yangfan = {
+ id: 'yangfan',
+ title: '扬帆计划-大学陪跑',
+ alt: '大学生在图书馆交流课程内容',
+ summary: '从大一选课与绩点规划开始，逐步准备保研、考研、留学或就业。',
+ intro: '从大一入学开始，规划师和学生一起梳理专业课程、学分要求和绩点目标，安排每学期的学习任务。随着兴趣和目标逐渐明确，再选择保研、考研、留学或就业方向。',
+ sections: [
+  {
+   heading: '大一学业托管与校园适应',
+   figure: ['yangfan-topics', '大学生陪跑计划六大板块'],
+   body: `
+    <dl>
+     <div><dt>入学规划</dt><dd>结合学生的兴趣、专业和升学就业意向，解读本科培养方案，明确毕业学分、必修与选修要求、绩点和综合测评规则。</dd></div>
+     <div><dt>课程与绩点</dt><dd>根据课程难度、学分和考试方式制定每周学习计划。通过高等数学同步精讲、英语和数学答疑以及一对一辅导，帮助学生掌握课程重点。</dd></div>
+     <div><dt>学习跟进</dt><dd>跟进作业完成情况和课程进度，及时提醒学生调整安排。每月通过微信或电话向家长反馈学习情况，学期末与学生、家长一起复盘成绩，安排假期任务。</dd></div>
+    </dl>
+    <p class="materials">校园适应指导包括宿舍关系、学习压力和专业适应等问题。</p>
+   `
+  },
+  {
+   heading: '英语、证书、竞赛与科研',
+   body: `
+    <dl>
+     <div><dt>语言与证书</dt><dd>根据班型安排大学英语四级、外刊精读或雅思课程。结合专业方向筛选证书，规划普通话、计算机等级考试等备考任务。</dd></div>
+     <div><dt>竞赛与科研</dt><dd>结合专业、时间投入和发展目标选择竞赛，了解报名和组队要求。指导学生联系导师、了解课题组，学习文献检索、论文选题、写作和学术规范。</dd></div>
+     <div><dt>成长档案</dt><dd>整理成绩单、证书、奖项和实践经历。结合学生的兴趣和时间安排，分析参加班委、学生会或社团工作的选择。</dd></div>
+    </dl>
+   `
+  },
+  {
+   heading: '学业托管班型与专项辅导',
+   figure: ['yangfan-classes', '大一学业托管班型对照表'],
+   body: `
+    <dl>
+     <div><dt>大一学业托管 A 班、B 班</dt><dd>A 班提供 20 节绩点一对一辅导，B 班提供 30 节，每节 45 分钟。B 班另有论文写作进阶课程和竞赛课十选一。</dd></div>
+     <div><dt>转专业专项班</dt><dd>核对目标专业的成绩门槛、考试、面试和材料要求，指导申请流程，安排笔试辅导和模拟面试，由专属学管师跟进答疑。</dd></div>
+     <div><dt>中外合作班（4+0）</dt><dd>提供英语四级、外刊精读和雅思听、说、读、写课程。</dd></div>
+     <div><dt>留学班</dt><dd>提供雅思系统课程和 10 节雅思一对一辅导，每节 45 分钟，另有实习申请和志愿服务活动指导。</dd></div>
+    </dl>
+    <p class="materials">三个专项班均提供 30 节绩点一对一辅导，每节 45 分钟。需要现场指导的实操类课程，如声乐、表演、美术、体育等，不提供绩点一对一辅导。</p>
+   `
+  },
+  {
+   heading: '保研、考研、留学与就业',
+   figure: ['yangfan-paths', '大学生升学与就业方向'],
+   body: `
+    <dl>
+     <div><dt>保研</dt><dd>可从大一、大二或大三开始规划，围绕学业成绩、科研和竞赛经历准备夏令营、预推免和九月推免。</dd></div>
+     <div><dt>考研</dt><dd>提供公共课、专业课学习指导，按需求制定备考计划，并安排复试和调剂辅导。</dd></div>
+     <div><dt>留学</dt><dd>围绕申请目标规划语言学习、科研和实践经历，指导学生准备申请材料。</dd></div>
+     <div><dt>就业</dt><dd>大一、大二侧重行业与岗位探索，大三、大四及研究生阶段可按求职目标安排简历优化、网申、笔试和模拟面试辅导。</dd></div>
+    </dl>
+   `
+  }
+ ]
+};
+const plans=[qihang,yangfan];
+function planCard({id,title,summary}){
+ return `<a class="plan-card" id="${id}" href="${id}.html?v=${revision}">
+  <img src="assets/${id}.webp" width="1672" height="941" alt="">
+  <div><h2>${title}</h2><p>${summary}</p>
+  <span class="more">查看服务详情 ${icon('arrow')}</span></div>
+ </a>`;
+}
+function planFigure([name,caption]){
+ const src=`assets/plans/${name}.webp`;
+ return `<figure class="manual ${name}">
+  <a href="${src}" ${external} aria-label="查看大图：${caption}">
+   <img src="${src}" alt="${caption}" loading="lazy">
+   <span>${caption} · 查看大图</span>
+  </a>
+ </figure>`;
+}
+function planPage({id,title,alt,intro,sections}){
+ const back=`<a class="plan-back" href="${links.产品与服务}">${icon('arrow')}返回产品与服务</a>`;
+ const contact=`<button class="contact" data-contact>${icon('support')}咨询${title.split('-')[0]}</button>`;
+ return `<article class="wrap plan">
+  ${back}
+  <div class="plan-intro">
+   <div><h1>${title}</h1><p>${intro}</p>${contact}</div>
+   <img src="assets/${id}.webp" alt="${alt}示意图" width="1672" height="941" fetchpriority="high">
+  </div>
+  ${sections.map(({heading,body,figure})=>`<section class="plan-section">
+   <div><h2>${heading}</h2>${body}</div>
+   ${figure?planFigure(figure):''}
+  </section>`).join('\n')}
+  <aside>${back}${contact}</aside>
+ </article>`;
+}
 const services = banner('产品与服务','PRODUCTS &amp; SERVICES','study')+`
 <div class="wrap services">
- ${qihang}
- ${yangfan}
+ ${plans.map(planCard).join('\n')}
  <section>
   <h2>${icon('book')}高中升学规划</h2>
   <dl>
@@ -363,6 +415,7 @@ for (const [page,body,desc,file=files[page],title=page==='首页'?brand:page] of
  ['产品与服务',services,brand+'启航计划-初高中陪跑、扬帆计划-大学陪跑、高中升学规划与大学发展规划服务，涵盖学习方法、绩点提升和升学就业准备。'],
  ['师资力量',team,brand+'师资力量，了解'+teachers.map(t=>t.name).join('、')+'的专业资历、擅长方向与服务理念。'],
  ['关于我们',about,company+'的公司介绍、规划服务、企业文化和联系方式。'],
+ ...plans.map(plan=>['产品与服务',planPage(plan),plan.intro,plan.id+'.html',plan.title]),
  ...reports.map(item=>['公司动态',reportPage(item),item.summary,item.slug+'.html',item.title])
 ]){
  const jsonLD = { '@context':'https://schema.org','@type':'Organization',name:company,alternateName:brand,telephone:'+86'+phone,email,address:{'@type':'PostalAddress',addressCountry:'CN',addressRegion:'湖南省',addressLocality:'长沙市',streetAddress:address.slice(6)}};
