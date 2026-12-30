@@ -59,7 +59,7 @@ for(const name of ['index','news','updates','services','teachers','about'])test(
   }
   assert.equal(html.match(/aria-current="page"/g)?.length,1);
   assert.ok(navs[0][1].includes('href="'+name+'.html'+revision+'" aria-current="page"'));
-  if(name==='services') assert.match(html,/<h1>产品与服务<\/h1>[\s\S]*高中升学规划[\s\S]*大学发展规划/);
+  if(name==='services') assert.match(html,/<h1>产品与服务<\/h1>[\s\S]*启航计划-初高中陪跑[\s\S]*高中升学规划[\s\S]*大学发展规划/);
   if(name==='teachers') assert.match(html,/<h1>师资力量<\/h1>/);
   // 备案期间不恢复业务入口。资讯原题可以提及相关主题，卡片只能跳到已核对的原文。
   assert.doesNotMatch(html,/\/zhaopin\/|#admissions|#positions|class="wrap paths"/);

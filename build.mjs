@@ -13,7 +13,7 @@ const files = {
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-9'+(server?'-report-4':'');
+const revision = 'nav-9-services-1'+(server?'-report-4':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -218,8 +218,43 @@ const team = banner('师资力量','OUR TEAM','campus')+`
  <aside>${icon('message')}<div>想和老师聊聊选科、择校或求职计划？可以致电或通过微信公众号联系我们。</div>
  <button class="contact" data-contact>联系老师</button></aside>
 </div>`;
+const qihang = `<section class="qihang" id="qihang" aria-labelledby="qihang-title">
+ <div>
+  <h2 id="qihang-title">启航计划-初高中陪跑</h2>
+  <p>面向希望改善考试成绩或排名、调整学习习惯和方法、学会管理时间的初高中学生，也为亲子沟通遇到困难的家庭提供指导。</p>
+  <button class="contact" data-contact>${icon('support')}咨询启航计划</button>
+ </div>
+ <div class="qihang-steps">
+  <details>
+   <summary><span>初次沟通与评估</span>${icon('more')}</summary>
+   <p>规划师先与家长沟通，了解学生近三次考试的成绩和日常学习状态。沟通可在线上或线下进行。</p>
+   <p>学生填写个人档案，梳理学业困难。规划师结合生涯测评，和学生一起了解兴趣、优势与学习动力，选出最需要先解决的问题，制定个性化辅导计划。</p>
+   <p class="materials">配套资料包括学生手册、学业困难检核表、生涯测评报告和个性化辅导计划。</p>
+  </details>
+  <details>
+   <summary><span>学习方法与心理支持</span>${icon('more')}</summary>
+   <dl>
+    <div><dt>目标与时间管理</dt><dd>把升学目标拆成学期目标、阶段任务和每日安排。针对拖延、分心等情况，先选一两个容易改善的环节，练习按计划完成任务。</dd></div>
+    <div><dt>预习、听课与复习</dt><dd>预习时标出疑问，上课用康奈尔笔记法或思维导图记录重点，课后通过主动回忆和分散练习巩固知识。</dd></div>
+    <div><dt>学科诊断与考试复盘</dt><dd>整理错题、分析失分原因，结合月考的得分情况、时间分配和答题策略，找出薄弱知识点，安排针对性练习。</dd></div>
+    <div><dt>考前情绪与人际沟通</dt><dd>通过呼吸调节和放松练习缓解考试紧张。练习倾听、表达和处理同伴冲突，帮助家长与孩子改善沟通，必要时组织家庭会议。</dd></div>
+   </dl>
+   <p class="materials">配套资料包括目标管理表、学习计划表、笔记与错题模板、学科诊断报告和月考总结报告。</p>
+  </details>
+  <details>
+   <summary><span>每日记录、每周和每月复盘</span>${icon('more')}</summary>
+   <dl>
+    <div><dt>每天</dt><dd>学生完成当天的学习任务，记录完成情况和遇到的问题，及时反馈。</dd></div>
+    <div><dt>每周</dt><dd>规划师与学生回顾学习进度，针对困难调整学习方法和安排，共同确定下周目标。</dd></div>
+    <div><dt>每月</dt><dd>回顾目标完成情况和学习方法的实际效果，明确下个月的重点任务和改进方向。</dd></div>
+   </dl>
+   <p class="materials">配套资料包括每日学习情况表、周计划与复盘表和月度沟通总结报告。</p>
+  </details>
+ </div>
+</section>`;
 const services = banner('产品与服务','PRODUCTS &amp; SERVICES','study')+`
 <div class="wrap services">
+ ${qihang}
  <section>
   <h2>${icon('book')}高中升学规划</h2>
   <dl>
@@ -269,7 +304,7 @@ for (const [page,body,desc,file=files[page],title=page==='首页'?brand:page] of
  ['首页',home,company+'官网，阅读高考资讯和公司动态，了解升学与就业规划服务、师资力量和联系方式。'],
  ['高考资讯',news,'智荟潇湘教育高考资讯，阅读院校解读、专业介绍和教育资讯。'],
  ['公司动态',companyNews,brand+'公司动态，了解团队近况、服务更新和公司公告。'],
- ['产品与服务',services,brand+'高中升学规划与大学发展规划服务，涵盖选科、择校、志愿填报、深造和就业准备。'],
+ ['产品与服务',services,brand+'启航计划-初高中陪跑、高中升学规划与大学发展规划服务，涵盖学习方法、时间管理、考试复盘和升学就业准备。'],
  ['师资力量',team,brand+'师资力量，了解'+teachers.map(t=>t.name).join('、')+'的专业资历、擅长方向与服务理念。'],
  ['关于我们',about,company+'的公司介绍、规划服务、企业文化和联系方式。'],
  ...reports.map(item=>['公司动态',reportPage(item),item.summary,item.slug+'.html',item.title])
