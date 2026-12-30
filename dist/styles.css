@@ -1,4 +1,4 @@
-@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-9-services-1-about-1) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-9-services-2-about-1) format('woff2');font-weight:800;font-display:swap}
 :root{
  --brand:#2b3c74;--deep:#182961;--ink:#182645;--muted:#5f6d86;
  --button-face:#fff;--mist:#f3f6fc;--line:#e1e7f1;--bar:86px;
@@ -179,22 +179,23 @@ aside .contact{margin-left:auto}
 .services dd{color:#505e78;line-height:1.9}
 .services aside{grid-column:1/-1}
 .services aside a{font-weight:700}
-.qihang{grid-column:1/-1;display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:6%;padding:clamp(24px,3vw,48px);margin-bottom:48px;border-radius:14px;background:var(--mist)}
-.qihang h2{font-size:clamp(1.45rem,2vw,1.85rem);margin-bottom:14px}
-.qihang p{line-height:1.9;color:#43516a}
-.qihang .contact{margin-top:22px}
-.qihang details{border-bottom:1px solid #d5deec}
-.qihang details:first-child{border-top:1px solid #d5deec}
-.qihang summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:17px;cursor:pointer;font-weight:700;color:var(--deep);font-size:1.1rem;list-style:none}
-.qihang summary::-webkit-details-marker{display:none}
-.qihang summary .icon{color:var(--brand)}
-.qihang details[open] summary .icon{transform:rotate(45deg)}
-.qihang details p{margin-bottom:14px}
-.qihang dl>div{border:0;margin:0 0 14px;padding:0}
-.qihang dt{font-size:1rem;margin-bottom:3px}
-.qihang .materials{font-size:.93rem;color:var(--brand);padding:12px 16px;background:#fff;border-radius:8px;margin-bottom:22px}
+.plan{grid-column:1/-1;display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:6%;padding:clamp(24px,3vw,48px);margin-bottom:48px;border-radius:14px;background:var(--mist)}
+.plan+.plan{margin-top:-24px}
+.plan h2{font-size:clamp(1.45rem,2vw,1.85rem);margin-bottom:14px}
+.plan p{line-height:1.9;color:#43516a}
+.plan .contact{margin-top:22px}
+.plan details{border-bottom:1px solid #d5deec}
+.plan details:first-child{border-top:1px solid #d5deec}
+.plan summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:17px;cursor:pointer;font-weight:700;color:var(--deep);font-size:1.1rem;list-style:none}
+.plan summary::-webkit-details-marker{display:none}
+.plan summary .icon{color:var(--brand)}
+.plan details[open] summary .icon{transform:rotate(45deg)}
+.plan details p{margin-bottom:14px}
+.plan dl>div{border:0;margin:0 0 14px;padding:0}
+.plan dt{font-size:1rem;margin-bottom:3px}
+.plan .materials{font-size:.93rem;color:var(--brand);padding:12px 16px;background:#fff;border-radius:8px;margin-bottom:22px}
 @media(max-width:940px){
- .qihang{grid-template-columns:1fr;gap:24px}
+ .plan{grid-template-columns:1fr;gap:24px}
 }
 .culture{background:var(--mist);padding-block:56px}
 .culture dl{margin-top:32px;row-gap:28px}
@@ -345,9 +346,10 @@ dialog>p{color:var(--muted);margin-top:6px}
  .services aside{margin-top:0}
  .services h2{font-size:1.35rem}
  .services dt{font-size:1.05rem}
- .qihang{padding:22px 18px;margin-bottom:0}
- .qihang summary{font-size:1rem;padding-block:14px}
- .qihang dt{font-size:1rem}
+ .plan{padding:22px 18px;margin-bottom:0}
+ .plan+.plan{margin-top:0}
+ .plan summary{font-size:1rem;padding-block:14px}
+ .plan dt{font-size:1rem}
  .stages{padding-block:0 38px}
  .stages>div:first-child h2{border-top:0}
  .stages h2{font-size:1.25rem;margin-bottom:7px;padding-top:20px}
