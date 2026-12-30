@@ -1,6 +1,8 @@
 # 智荟潇湘教育官网
 
-官网使用独立服务器。GitHub 的 `source` 分支用于维护代码与通用资源。原 GitHub Pages 的 `main` 分支保留历史版本，停止更新。请使用 Node.js 22 或更高版本生成预览并执行测试，无须安装 npm 依赖。
+按[项目规范](AGENTS.md)，GitHub 仅用于代码与资源版本管理，统一使用 `source` 分支。GitHub Pages 不再维护，`main` 分支保留历史版本。正式官网仅发布到腾讯云独立服务器。
+
+请使用 Node.js 22 或更高版本生成预览并执行测试，无须安装 npm 依赖。
 
 ```sh
 node build.mjs
