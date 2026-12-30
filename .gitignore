@@ -1,0 +1,5 @@
+/dist-server/
+/dist/*.html
+/server/updates.json
+/server/photos/
+/.openai/

@@ -1,0 +1,22 @@
+.update-thumb{float:right;width:clamp(136px,15vw,204px);height:auto;margin-left:24px;border-radius:8px}
+.archive .update p{max-width:none;text-wrap:pretty}
+.report{max-width:860px;padding-block:clamp(24px,3vw,44px) 56px}
+.report-back{display:inline-flex;align-items:center;gap:9px;color:var(--brand);font-weight:600}
+.report-back .icon{transform:rotate(180deg)}
+.report-back:hover{text-decoration:underline}
+.report h1{font:700 clamp(1.45rem,2.45vw,2.125rem)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.02em;color:var(--deep);text-wrap:balance;margin:24px 0 14px}
+.report time{color:var(--muted);font-size:.94rem;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.report p{line-height:2;font-size:clamp(1rem,1.4vw,1.14rem);margin-block:16px;text-wrap:pretty}
+.report figure{margin:0}
+.report>figure,.report-gallery{margin-block:28px}
+.report figure a{display:block;cursor:zoom-in}
+.report img{width:100%;height:auto;border-radius:10px}
+.report figcaption{text-align:center;margin-top:8px;color:var(--muted);font-size:.9rem}
+.report-gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;border-bottom:1px solid var(--line);padding-bottom:28px}
+@media(max-width:720px){
+ .update-thumb{float:none;width:100%;margin:8px 0 16px}
+ .report-gallery{grid-template-columns:1fr;gap:20px}
+ .report h1{margin-top:16px}
+ .report time{padding-bottom:16px;margin-bottom:16px}
+ .report>figure,.report-gallery{margin-block:20px}
+}

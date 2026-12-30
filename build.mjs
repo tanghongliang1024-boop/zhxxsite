@@ -1,0 +1,263 @@
+import { readFileSync, writeFileSync, cpSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+
+const company = '长沙智荟潇湘教育咨询有限公司';
+const brand = '智荟潇湘教育';
+const address = '湖南省长沙市天心区友谊路尚都国际2a栋27楼智荟潇湘';
+const email = '739597371@qq.com';
+const phone = '13637493290';
+const files = {
+  '首页':'index.html', '高考资讯':'news.html', '公司动态':'updates.html', '师资力量':'teachers.html', '关于我们':'about.html'
+};
+// 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
+const server=process.env.ZHXX_TARGET==='server';
+const output=server?'dist-server':'dist';
+const revision = 'nav-7'+(server?'-report-1':'');
+if(server){
+ mkdirSync(output,{recursive:true});
+ cpSync('dist/assets',output+'/assets',{recursive:true});
+ cpSync('dist/site.js',output+'/site.js');
+ const styles=readFileSync('dist/styles.css','utf8').replace(/heading\.woff2\?v=[\w-]+/,'heading.woff2?v='+revision);
+ writeFileSync(output+'/styles.css',styles+'\n'+readFileSync('server/report.css','utf8'));
+}
+const links = Object.fromEntries(Object.entries(files).map(([title,file])=>[title,`${file}?v=${revision}`]));
+const teachers = JSON.parse(readFileSync('teachers.json','utf8'));
+const updates = JSON.parse(readFileSync('updates.json','utf8'));
+if(server) updates.push(...JSON.parse(readFileSync('server/updates.json','utf8')));
+updates.sort((a,b)=>b.date.localeCompare(a.date));
+const articles = JSON.parse(readFileSync('articles.json','utf8')).sort((a,b)=>b.date.localeCompare(a.date));
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const external = 'target="_blank" rel="noopener noreferrer"';
+const glyphs = {
+  book:'<path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/>',
+  cap:'<path d="m1 9 11-5 11 5-11 5ZM5 11v6q7 5 14 0v-6m3-1v7"/>',
+  news:'<path d="M5 20a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1h13v14a2 2 0 0 0 4 0V8h-4M5 20h14M7 9h6M7 13h6M7 16h3"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/>',
+  support:'<path d="M3 12v-1a9 9 0 0 1 18 0v5q0 5-7 5"/><rect x="2" y="10" width="5" height="8" rx="2"/><rect x="17" y="10" width="5" height="8" rx="2"/><path d="M15 21h-3" stroke-width="3"/>',
+  more:'<path d="M12 5v14M5 12h14"/>',
+  arrow:'<path d="M3 12h17m-7-7 7 7-7 7"/>',
+  close:'<path d="M5 5l14 14M5 19 19 5"/>',
+  mail:'<rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>',
+  phone:'<path d="M6 3H4a2 2 0 0 0-2 2 18 18 0 0 0 17 17 2 2 0 0 0 2-2v-3a2 2 0 0 0-1.6-2l-3.2-.7a2 2 0 0 0-1.9.6L13 16a15 15 0 0 1-5-5l1.2-1.3a2 2 0 0 0 .5-1.9L9 4.6A2 2 0 0 0 7 3Z"/>',
+  pin:'<path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
+  message:'<path d="M21.5 11.5c0 5-4 8.5-9.5 8.5-1.3 0-2.7-.2-4-.7l-4.5 1.2 1.2-4.1a8 8 0 0 1-2.2-5C2.5 6.7 6.6 3 12 3s9.5 3.7 9.5 8.5Z"/><path stroke-width="2.5" d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/>',
+  copy:'<rect x="8.5" y="8.5" width="12" height="13" rx="2"/><path d="M5 16H4a1.5 1.5 0 0 1-1.5-1.5v-10a2 2 0 0 1 2-2H15A1.5 1.5 0 0 1 16.5 4v1"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+};
+const icon = name => `<svg class="icon icon-${name}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyphs[name]}</svg>`;
+const logo = `<a class="brand" href="${links.首页}" aria-label="智荟潇湘教育首页">
+  <img width="2038" height="771" src="assets/logo.png" alt="智荟潇湘"></a>`;
+function nav(active) {
+  return Object.entries(links).map(([title,url])=>`<a href="${url}"${active===title?' aria-current="page"':''}>${title}</a>`).join('\n');
+}
+function header(active){
+ return `<header><div class="wrap bar">${logo}
+ <nav id="nav" aria-label="主导航">${nav(active)}</nav>
+ <button class="contact" data-contact>${icon('support')}联系我们</button>
+ </div></header>`;
+}
+const copy = (text,name)=>`<button class="copy" data-copy="${text}" aria-label="复制${name}" title="复制${name}">${icon('copy')}</button>`;
+const qr = `<img class="wechat-qr" src="assets/wechat-qr.jpg" width="258" height="258" alt="${brand}微信公众号二维码">`;
+const contactInfo = `<dl class="contact-info">
+ <div><dt>${icon('phone')}咨询电话</dt><dd><a href="tel:${phone}">${phone}</a> ${copy(phone,'咨询电话')}</dd></div>
+ <div><dt>${icon('message')}微信公众号</dt><dd class="wechat-info">${qr}<div><strong>${brand}</strong><span>微信扫码或长按识别</span></div></dd></div>
+ <div><dt>${icon('mail')}电子邮箱</dt><dd><a href="mailto:${email}">${email}</a> ${copy(email,'邮箱')}</dd></div>
+ <div><dt>${icon('pin')}办公地址</dt><dd>${address} ${copy(address,'办公地址')}</dd></div>
+</dl>`;
+const dialog = `<dialog aria-labelledby="contact-heading">
+ <form method="dialog"><button aria-label="关闭">${icon('close')}</button></form>
+ <h2 id="contact-heading">联系我们</h2>
+ <p>${company}</p>${contactInfo}
+ <output role="status" class="feedback"></output>
+</dialog>`;
+const footer = `<footer>
+ <div class="wrap">
+ <div class="footer-body"><div>
+ <div class="foot-top">${logo}<nav aria-label="页尾导航">${nav()}</nav></div>
+ <div class="details"><a href="tel:${phone}">${icon('phone')}咨询电话　${phone}</a>
+  <a href="mailto:${email}">${icon('mail')}${email}</a>
+  <span>${icon('pin')}办公地址　${address}</span></div>
+ </div><figure class="wechat-footer">${qr}<figcaption>扫码关注微信公众号</figcaption></figure></div>
+ <div class="copyright">© ${new Date().getFullYear()} ${company}　版权所有</div>
+ </div>
+</footer>${dialog}`;
+const sectionHeading = (cn,en)=> `<div class="heading"><h2>${cn}</h2><span lang="en">${en}</span></div>`;
+const swash=`<svg aria-hidden="true" viewBox="0 0 175 20" preserveAspectRatio="none"><path fill="#85c5ff" d="M2 16C24 7 95 -1 148 3C164 4 170 7 173 10C139 7 80 9 10 19L14 17L2 18Z"/><path fill="#b0dcff" d="M26 19Q89 8 157 11Q93 10 26 19"/></svg>`;
+const hero = `<section class="hero">
+ <img src="assets/hero.webp" class="scene" alt="" fetchpriority="high">
+ <div class="wrap hero-content">
+  <h1 class="headline">读懂院校与专业<br>让选择更有<span>方向${swash}</span></h1>
+  <p>为学生和家长解读大学课程与培养方式</p>
+  <div class="actions">
+   <a class="action primary" href="${links.高考资讯}">${icon('news')}高考资讯</a>
+   <a class="action outline" href="${links.关于我们}">${icon('info')}关于我们</a>
+  </div>
+ </div>
+</section>`;
+
+function card(item, full=false) {
+ const {title,homeTitle,date,label,url,image,summary}=item;
+ const host = new URL(url).hostname;
+ if(!['mp.weixin.qq.com','baijiahao.baidu.com'].includes(host) || !url.startsWith('https://')) throw new Error('无效的新闻来源');
+ return `<article data-category="${esc(label)}"><a class="story" href="${esc(url)}" ${external}>
+   <div class="cover"><img class="${esc(image)}" src="assets/${esc(image)}.webp" alt=""><span>${esc(label)}</span></div>
+   <div class="story-copy"><h3>${esc(full ? title : homeTitle || title)}</h3>
+   ${full && summary?`<p>${esc(summary)}</p>`:''}
+   <div class="byline"><time datetime="${esc(date)}">${icon('calendar')}${esc(date)}</time></div>
+   </div>
+ </a></article>`;
+}
+const reports=updates.filter(item=>item.slug);
+const slugs=new Set();
+for(const {slug,photos} of reports){
+ if(!/^[a-z][a-z0-9-]+$/.test(slug)||slugs.has(slug)||Object.values(files).includes(slug+'.html')) throw new Error('无效或重复的动态地址：'+slug);
+ if(!photos?.length||photos.some(photo=>!/^[a-z0-9-]+$/.test(photo.name)||!photo.caption)) throw new Error('请核对动态照片：'+slug);
+ slugs.add(slug);
+ for(const photo of photos) cpSync(`server/photos/${slug}/${photo.name}.jpg`,`${output}/assets/updates/${slug}/${photo.name}.jpg`);
+}
+const photoPath=(slug,photo)=>`assets/updates/${slug}/${photo.name}.jpg`;
+function updateRow({date,title,summary,page,slug,photos},full=false){
+ const url=slug?`${slug}.html?v=${revision}`:links[page];
+ if(!url) throw new Error('公司动态链接无效：'+page);
+ return `<li><a class="update" href="${url}">
+  <time datetime="${esc(date)}">${esc(date)}</time>
+  <div>${full&&slug?`<img class="update-thumb" src="${photoPath(slug,photos[0])}" width="1706" height="1280" alt="">`:''}${full?`<h2>${esc(title)}</h2><p>${esc(summary)}</p>`:`<h3>${esc(title)}</h3>`}</div>
+  ${icon('arrow')}
+ </a></li>`;
+}
+function reportPage({date,title,summary,paragraphs,slug,photos}){
+ const [year,month,day]=date.split('-');
+ const figure=(photo,lead=false)=>{
+  const path=photoPath(slug,photo);
+  return `<figure><a href="${path}" ${external} aria-label="查看大图：${esc(photo.caption)}">
+   <img src="${path}" width="1706" height="1280" alt="${esc(photo.caption)}" ${lead?'fetchpriority="high"':'loading="lazy"'}>
+  </a><figcaption>${esc(photo.caption)}</figcaption></figure>`;
+ };
+ return `<article class="wrap report">
+  <a class="report-back" href="${links.公司动态}">${icon('arrow')}公司动态</a>
+  <h1>${esc(title)}</h1>
+  <time datetime="${esc(date)}">${icon('calendar')}${year}年${Number(month)}月${Number(day)}日</time>
+  <p>${esc(summary)}</p>
+  ${figure(photos[0],true)}
+  ${paragraphs.map(p=>`<p>${esc(p)}</p>`).join('\n')}
+  <div class="report-gallery">${photos.slice(1).map(photo=>figure(photo)).join('\n')}</div>
+  <a class="report-back" href="${links.公司动态}">${icon('arrow')}返回公司动态</a>
+ </article>`;
+}
+const intro = `<p>${company}为高中生、大学生和家长提供升学与就业规划服务。团队深耕教育咨询行业八年，汇聚了数十位一线规划老师，其中包括高级学业规划师和湖南省大学生创业导师。</p>`;
+const teamLink = `<a class="more brand-link" href="${links.师资力量}">认识我们的老师 ${icon('more')}</a>`;
+const home = hero+`
+<section class="wrap latest">
+ <div class="section-top">${sectionHeading('高考资讯','GAOKAO NEWS')}
+  <a class="more" href="${links.高考资讯}">查看更多 ${icon('more')}</a>
+ </div>
+ <div class="cards">${articles.slice(0,3).map(a=>card(a)).join('')}</div>
+</section>
+<section class="wrap home-updates">
+ <div class="section-top">${sectionHeading('公司动态','COMPANY NEWS')}
+  <a class="more" aria-label="查看更多公司动态" href="${links.公司动态}">查看更多 ${icon('more')}</a>
+ </div>
+ <ul class="updates">${updates.slice(0,3).map(item=>updateRow(item)).join('')}</ul>
+</section>
+<section class="about-panel">
+ <div class="wrap split">
+  <img class="river" src="assets/city.webp" loading="lazy" alt="湘江两岸城市风光插图">
+  <div>${sectionHeading('关于我们','ABOUT US')}${intro}
+  <p>从高一选科、高三择校选专业，到大学期间准备深造和求职，我们结合学生的兴趣、能力和家庭目标，分析每个选择对未来发展的影响。</p>
+  <div class="intro-links"><a class="more brand-link" href="${links.关于我们}">了解公司 ${icon('more')}</a>${teamLink}</div></div>
+ </div>
+</section>`;
+const banner=(title,en,img)=>`<section class="banner ${img}-banner"><img alt="" src="assets/${img}.webp"><div class="wrap"><h1>${title}</h1><span lang="en">${en}</span></div></section>`;
+const companyNews = banner('公司动态','COMPANY NEWS','study')+`
+<div class="wrap archive">
+ <ul class="updates">${updates.map(item=>updateRow(item,true)).join('')}</ul>
+ <aside>${icon('message')}<div>关注「智荟潇湘教育」微信公众号，了解更多公司动态。</div>
+ <button class="contact" data-contact>查看二维码</button></aside>
+</div>`;
+const categories = ['全部',...new Set(articles.map(item=>item.label))];
+const news = banner('高考资讯','GAOKAO NEWS','library')+`
+<section class="wrap archive">
+ <div class="filters" role="group" aria-label="高考资讯分类">
+ ${categories.map((v,i)=>`<button aria-pressed="${!i}">${esc(v)}</button>`).join('')}
+ </div>
+ <div class="list">${articles.map(a=>card(a,true)).join('')}</div>
+ <aside>${icon('message')}<div>关注「智荟潇湘教育」微信公众号，阅读更多教育资讯。</div>
+ <button class="contact" data-contact>查看二维码</button></aside>
+</section>`;
+function teacherProfile({id,name,role,focus,credentials,bio,motto}){
+ return `<article class="teacher" id="${esc(id)}" aria-labelledby="${esc(id)}-name">
+   <div class="teacher-top">
+    <img class="teacher-photo" src="assets/teachers/${esc(id)}.webp" width="128" height="160" alt="${esc(name)}的照片">
+    <div><h2 id="${esc(id)}-name">${esc(name)}</h2><p>${esc(role)}</p></div>
+   </div>
+   <ul class="credentials" aria-label="学历与资历">${credentials.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+   <h3>${esc(focus)}</h3>
+   <p class="bio">${esc(bio)}</p>
+   <blockquote aria-label="服务理念">${esc(motto)}</blockquote>
+ </article>`;
+}
+const team = banner('师资力量','OUR TEAM','campus')+`
+<div class="wrap faculty">
+ <ul class="teacher-links" aria-label="按姓名查看老师介绍">
+  ${teachers.map(t=>`<li><a href="#${esc(t.id)}">${esc(t.name)}</a></li>`).join('')}
+ </ul>
+ <div class="profiles">${teachers.map(teacherProfile).join('\n')}</div>
+ <aside>${icon('message')}<div>想和老师聊聊选科、择校或求职计划？可以致电或通过微信公众号联系我们。</div>
+ <button class="contact" data-contact>联系老师</button></aside>
+</div>`;
+const about = banner('关于我们','ABOUT US','city')+`
+<section class="wrap profile split">
+ <div>${sectionHeading('公司介绍','INTRODUCTION')}${intro}
+ <p>指导高考志愿填报时，我们先核对高考报名地的招生政策，再结合官方公布的投档数据和历年录取位次，帮助考生筛选院校和专业。提供央国企就业指导时，我们对照官方招录标准，逐一说明岗位要求和准备方向。</p>
+ <p>我们结合学生的兴趣、能力、家庭需求与行业前景提出建议，说明依据和风险。不套用模板，不盲目追逐热门专业，不夸大宣传，也不作保底录取承诺。</p>
+ ${teamLink}</div>
+ <img class="river" src="assets/study.webp" alt="图书馆里的学习场景插图">
+</section>
+<section class="wrap stages" aria-label="不同阶段的规划服务">
+ <div><h2>${icon('book')}高中阶段</h2>
+ <p>高一，结合兴趣和专业选科要求确定科目组合。高二，比较不同升学途径，提前做好准备。高三，根据考生位次筛选院校和专业，按“冲、稳、保”安排志愿梯度，逐项排查扎堆填报、位次倒挂、专业调剂、滑档和退档风险。</p></div>
+ <div><h2>${icon('cap')}大学阶段</h2>
+ <p>我们根据学生的学业基础、个人特点和家庭期望，把大学期间的学习计划与职业目标结合起来。对想继续深造的学生，我们协助制定考研或保研计划。对准备考公、考编或应聘央国企的学生，我们帮助他们核对岗位要求，安排备考和求职时间。</p></div>
+</section>
+<section class="culture"><div class="wrap">
+ ${sectionHeading('企业文化','OUR CULTURE')}
+ <dl>
+  <div><dt>理念</dt><dd>打破升学就业信息壁垒，用专业赋能成长。</dd></div>
+  <div><dt>使命</dt><dd>帮助每一个孩子实现“金榜题名，稳定就业”的梦想！</dd></div>
+  <div><dt>核心价值观</dt><dd>创新、专业、诚信、共赢。</dd></div>
+  <div><dt>愿景</dt><dd>不辜负每一份家庭的信任与学子的逐梦之心！</dd></div>
+ </dl>
+</div></section>
+<section class="wrap reach" id="contact">${sectionHeading('联系我们','CONTACT US')}
+ ${contactInfo}<output role="status" class="feedback"></output>
+</section>`;
+for (const [page,body,desc,file=files[page],title=page==='首页'?brand:page] of [
+ ['首页',home,company+'官网，阅读高考资讯和公司动态，了解升学与就业规划服务、师资力量和联系方式。'],
+ ['高考资讯',news,'智荟潇湘教育高考资讯，阅读院校解读、专业介绍和教育资讯。'],
+ ['公司动态',companyNews,brand+'公司动态，了解团队近况、服务更新和公司公告。'],
+ ['师资力量',team,brand+'师资力量，了解'+teachers.map(t=>t.name).join('、')+'的专业资历、擅长方向与服务理念。'],
+ ['关于我们',about,company+'的公司介绍、规划服务、企业文化和联系方式。'],
+ ...reports.map(item=>['公司动态',reportPage(item),item.summary,item.slug+'.html',item.title])
+]){
+ const jsonLD = { '@context':'https://schema.org','@type':'Organization',name:company,alternateName:brand,telephone:'+86'+phone,email,address:{'@type':'PostalAddress',addressCountry:'CN',addressRegion:'湖南省',addressLocality:'长沙市',streetAddress:address.slice(6)}};
+ writeFileSync(output+'/'+file,`<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>${esc(title)}｜${company}</title>
+ <meta name="description" content="${esc(desc)}">
+ <meta name="theme-color" content="#2b3c74">
+ <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=blue">
+ <link rel="preload" as="font" type="font/woff2" href="assets/heading.woff2?v=${revision}" crossorigin>
+ <link rel="stylesheet" href="styles.css?v=${revision}">
+ <script type="application/ld+json">${JSON.stringify(jsonLD)}</script>
+ <script defer src="site.js?v=${revision}"></script>
+</head>
+<body>
+${header(page)}
+<main>${body}</main>
+${footer}
+</body></html>\n`);
+}
