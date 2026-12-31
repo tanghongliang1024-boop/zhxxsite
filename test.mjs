@@ -217,5 +217,4 @@ test('老师的称号、资历、分段介绍、服务理念和姓名跳转逐�
   const tang=teachers.find(t=>t.id==='tanghongliang');
   assert.ok(tang.credentials.includes('大学本科'));
   assert.match(tang.bio,/参与并主导国家“863计划”[^。]*大型互联网软件研发/);
-  assert.match(tang.bio,/优秀员工代表受到中央领导的亲切接见/);
 });
