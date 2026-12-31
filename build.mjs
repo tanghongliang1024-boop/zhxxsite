@@ -192,7 +192,7 @@ const team = banner('师资力量','OUR TEAM','campus')+`
 const services = banner('产品与服务','PRODUCTS &amp; SERVICES','study')+`
 <div class="wrap services">
  <section>
-  <h2>${icon('book')}高中升学规划</h2>
+  <h2>${icon('book')}高考志愿规划</h2>
   <dl>
    <div><dt>高一选科</dt><dd>结合学生的兴趣和目标专业的选科要求，比较不同科目组合，了解各组合可以报考的专业。</dd></div>
    <div><dt>高二升学准备</dt><dd>比较不同升学途径的报名条件和准备时间，梳理接下来需要完成的事项。</dd></div>
@@ -249,7 +249,7 @@ const about = banner('关于我们','ABOUT US','city')+`
 for (const [page,body,desc,file=files[page],title=page==='首页'?brand:page] of [
  ['首页',home,company+'官网，了解公司动态、升学与就业规划服务、师资力量和联系方式。'],
  ['公司动态',companyNews,brand+'公司动态，了解团队近况、服务更新和公司公告。'],
- ['产品与服务',services,brand+'提供高中升学规划与大学发展规划，帮助学生安排选科、升学和就业准备。'],
+ ['产品与服务',services,brand+'提供高考志愿规划与大学发展规划，帮助学生安排选科、升学和就业准备。'],
  ['师资力量',team,brand+'师资力量，了解'+teachers.map(t=>t.name).join('、')+'的专业资历、擅长方向与服务理念。'],
  ['关于我们',about,company+'的公司介绍、规划服务、企业文化和联系方式。'],
  ...reports.map(item=>['公司动态',reportPage(item),item.summary,item.slug+'.html',item.title])

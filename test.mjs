@@ -75,7 +75,8 @@ for(const name of [...pages,...reports])test(name+' 导航、联系信息和本�
 test('产品与服务仅展示两阶段规划概览及咨询方式',()=>{
   const html=readFileSync(output+'/services.html','utf8');
   const main=html.match(/<main>([\s\S]*?)<\/main>/)[1];
-  assert.match(main,/<h1>产品与服务<\/h1>[\s\S]*高中升学规划[\s\S]*大学发展规划/);
+  assert.match(main,/<h1>产品与服务<\/h1>[\s\S]*高考志愿规划<\/h2>[\s\S]*大学发展规划<\/h2>/);
+  assert.match(html,/<meta name="description" content="[^"]*高考志愿规划与大学发展规划/);
   assert.match(main,/<a href="tel:18692259509">18692259509<\/a>/);
   assert.match(main,/<button\b[^>]*data-contact[^>]*>联系我们<\/button>/);
   assert.doesNotMatch(html,/志愿填报服务|生涯规划服务|自主选拔服务|就业指导服务|启航计划|扬帆计划|查看服务详情/);
