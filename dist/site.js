@@ -23,12 +23,3 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener
   }
   output.timer=setTimeout(()=>{output.textContent=''},2200);
 }));
-
-const filters = document.querySelectorAll('.filters button');
-filters.forEach((filter,i)=>filter.addEventListener('click',()=>{
-  filters.forEach(button=>button.setAttribute('aria-pressed',String(button===filter)));
-  document.querySelectorAll('.list article').forEach(article=>{
-    article.hidden=i!==0 && article.dataset.category!==filter.textContent;
-  });
-}));
-

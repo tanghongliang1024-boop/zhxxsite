@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync, cpSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { services as coreServices } from './services.mjs';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 
 const company = '长沙智荟潇湘教育咨询有限公司';
@@ -9,12 +8,12 @@ const address = '湖南省长沙市天心区友谊路尚都国际2a栋27楼智�
 const email = '739597371@qq.com';
 const phone = '18692259509';
 const files = {
-  '首页':'index.html', '高考资讯':'news.html', '公司动态':'updates.html', '产品与服务':'services.html', '师资力量':'teachers.html', '关于我们':'about.html'
+  '首页':'index.html', '公司动态':'updates.html', '产品与服务':'services.html', '师资力量':'teachers.html', '关于我们':'about.html'
 };
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-9-services-4-about-1'+(server?'-report-4':'');
+const revision = 'nav-10-overview'+(server?'-report-4':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -27,7 +26,6 @@ const teachers = JSON.parse(readFileSync('teachers.json','utf8'));
 const updates = JSON.parse(readFileSync('updates.json','utf8'));
 if(server) updates.push(...JSON.parse(readFileSync('server/updates.json','utf8')));
 updates.sort((a,b)=>b.date.localeCompare(a.date));
-const articles = JSON.parse(readFileSync('articles.json','utf8')).sort((a,b)=>b.date.localeCompare(a.date));
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const external = 'target="_blank" rel="noopener noreferrer"';
 const glyphs = {
@@ -91,24 +89,12 @@ const hero = `<section class="hero">
   <h1 class="headline">读懂院校与专业<br>让选择更有<span>方向${swash}</span></h1>
   <p>为学生和家长解读大学课程与培养方式</p>
   <div class="actions">
-   <a class="action primary" href="${links.高考资讯}">${icon('news')}高考资讯</a>
+   <a class="action primary" href="${links.公司动态}">${icon('news')}公司动态</a>
    <a class="action outline" href="${links.关于我们}">${icon('info')}关于我们</a>
   </div>
  </div>
 </section>`;
 
-function card(item, full=false) {
- const {title,homeTitle,date,label,url,image,summary}=item;
- const host = new URL(url).hostname;
- if(!['mp.weixin.qq.com','baijiahao.baidu.com'].includes(host) || !url.startsWith('https://')) throw new Error('无效的新闻来源');
- return `<article data-category="${esc(label)}"><a class="story" href="${esc(url)}" ${external}>
-   <div class="cover"><img class="${esc(image)}" src="assets/${esc(image)}.webp" alt=""><span>${esc(label)}</span></div>
-   <div class="story-copy"><h3>${esc(full ? title : homeTitle || title)}</h3>
-   ${full && summary?`<p>${esc(summary)}</p>`:''}
-   <div class="byline"><time datetime="${esc(date)}">${icon('calendar')}${esc(date)}</time></div>
-   </div>
- </a></article>`;
-}
 const reports=updates.filter(item=>item.slug);
 const slugs=new Set();
 for(const {slug,photos} of reports){
@@ -161,12 +147,6 @@ function reportPage({date,title,summary,paragraphs,slug,photos,profile}){
 const intro = `<p>${company}为高中生、大学生和家长提供升学与就业规划服务。团队深耕教育咨询行业八年，汇聚了数十位一线规划老师，其中包括高级学业规划师和湖南省大学生创业导师。</p>`;
 const teamLink = `<a class="more brand-link" href="${links.师资力量}">认识我们的老师 ${icon('more')}</a>`;
 const home = hero+`
-<section class="wrap latest">
- <div class="section-top">${sectionHeading('高考资讯','GAOKAO NEWS')}
-  <a class="more" href="${links.高考资讯}">查看更多 ${icon('more')}</a>
- </div>
- <div class="cards">${articles.slice(0,3).map(a=>card(a)).join('')}</div>
-</section>
 <section class="wrap home-updates">
  <div class="section-top">${sectionHeading('公司动态','COMPANY NEWS')}
   <a class="more" aria-label="查看更多公司动态" href="${links.公司动态}">查看更多 ${icon('more')}</a>
@@ -188,16 +168,6 @@ const companyNews = banner('公司动态','COMPANY NEWS','study')+`
  <aside>${icon('message')}<div>关注「智荟潇湘教育」微信公众号，了解更多公司动态。</div>
  <button class="contact" data-contact>查看二维码</button></aside>
 </div>`;
-const categories = ['全部',...new Set(articles.map(item=>item.label))];
-const news = banner('高考资讯','GAOKAO NEWS','library')+`
-<section class="wrap archive">
- <div class="filters" role="group" aria-label="高考资讯分类">
- ${categories.map((v,i)=>`<button aria-pressed="${!i}">${esc(v)}</button>`).join('')}
- </div>
- <div class="list">${articles.map(a=>card(a,true)).join('')}</div>
- <aside>${icon('message')}<div>关注「智荟潇湘教育」微信公众号，阅读更多教育资讯。</div>
- <button class="contact" data-contact>查看二维码</button></aside>
-</section>`;
 function teacherProfile({id,name,role,focus,credentials,bio,motto}){
  return `<article class="teacher" id="${esc(id)}" aria-labelledby="${esc(id)}-name">
    <div class="teacher-top">
@@ -219,174 +189,8 @@ const team = banner('师资力量','OUR TEAM','campus')+`
  <aside>${icon('message')}<div>想和老师聊聊选科、择校或求职计划？可以致电或通过微信公众号联系我们。</div>
  <button class="contact" data-contact>联系老师</button></aside>
 </div>`;
-const qihang = {
- id: 'qihang',
- title: '启航计划-初高中陪跑',
- cover: ['qihang', 1672, 941],
- alt: '中学生与老师一起讨论学习计划示意图',
- summary: '从学习习惯、时间管理到考试复盘，陪伴初高中学生建立自己的学习计划。',
- intro: '面向希望改善考试成绩或排名、调整学习习惯和方法、学会管理时间的初高中学生，也为亲子沟通遇到困难的家庭提供指导。',
- sections: [
-  {
-   heading: '初次沟通与评估',
-   figure: ['qihang-topics', '中学生常见的十二个学习难题'],
-   body: `
-    <p>规划师先与家长沟通，了解学生近三次考试的成绩和日常学习状态。沟通可在线上或线下进行。</p>
-    <p>学生填写个人档案，梳理学业困难。规划师结合生涯测评，和学生一起了解兴趣、优势与学习动力，选出最需要先解决的问题，制定个性化辅导计划。</p>
-    <p class="materials">配套资料包括学生手册、学业困难检核表、生涯测评报告和个性化辅导计划。</p>
-   `
-  },
-  {
-   heading: '学习方法与心理支持',
-   figure: ['qihang-process', '初次沟通与学习辅导流程'],
-   body: `
-    <dl>
-     <div><dt>目标与时间管理</dt><dd>把升学目标拆成学期目标、阶段任务和每日安排。针对拖延、分心等情况，先选一两个容易改善的环节，练习按计划完成任务。</dd></div>
-     <div><dt>预习、听课与复习</dt><dd>预习时标出疑问，上课用康奈尔笔记法或思维导图记录重点，课后通过主动回忆和分散练习巩固知识。</dd></div>
-     <div><dt>学科诊断与考试复盘</dt><dd>整理错题、分析失分原因，结合月考的得分情况、时间分配和答题策略，找出薄弱知识点，安排针对性练习。</dd></div>
-     <div><dt>考前情绪与人际沟通</dt><dd>通过呼吸调节和放松练习缓解考试紧张。练习倾听、表达和处理同伴冲突，帮助家长与孩子改善沟通，必要时组织家庭会议。</dd></div>
-    </dl>
-    <p class="materials">配套资料包括目标管理表、学习计划表、笔记与错题模板、学科诊断报告和月考总结报告。</p>
-   `
-  },
-  {
-   heading: '每日记录、每周和每月复盘',
-   figure: ['qihang-followup', '月考总结与日常跟踪辅导'],
-   body: `
-    <dl>
-     <div><dt>每天</dt><dd>学生完成当天的学习任务，记录完成情况和遇到的问题，及时反馈。</dd></div>
-     <div><dt>每周</dt><dd>规划师与学生回顾学习进度，针对困难调整学习方法和安排，共同确定下周目标。</dd></div>
-     <div><dt>每月</dt><dd>回顾目标完成情况和学习方法的实际效果，明确下个月的重点任务和改进方向。</dd></div>
-    </dl>
-    <p class="materials">配套资料包括每日学习情况表、周计划与复盘表和月度沟通总结报告。</p>
-   `
-  }
- ]
-};
-const yangfan = {
- id: 'yangfan',
- title: '扬帆计划-大学陪跑',
- cover: ['yangfan', 1672, 941],
- alt: '大学生在图书馆交流课程内容示意图',
- summary: '从大一选课与绩点规划开始，逐步准备保研、考研、留学或就业。',
- intro: '从大一入学开始，规划师和学生一起梳理专业课程、学分要求和绩点目标，安排每学期的学习任务。随着兴趣和目标逐渐明确，再选择保研、考研、留学或就业方向。',
- sections: [
-  {
-   heading: '大一学业托管与校园适应',
-   figure: ['yangfan-topics', '大学生陪跑计划六大板块'],
-   body: `
-    <dl>
-     <div><dt>入学规划</dt><dd>结合学生的兴趣、专业和升学就业意向，解读本科培养方案，明确毕业学分、必修与选修要求、绩点和综合测评规则。</dd></div>
-     <div><dt>课程与绩点</dt><dd>根据课程难度、学分和考试方式制定每周学习计划。通过高等数学同步精讲、英语和数学答疑以及一对一辅导，帮助学生掌握课程重点。</dd></div>
-     <div><dt>学习跟进</dt><dd>跟进作业完成情况和课程进度，及时提醒学生调整安排。每月通过微信或电话向家长反馈学习情况，学期末与学生、家长一起复盘成绩，安排假期任务。</dd></div>
-    </dl>
-    <p class="materials">校园适应指导包括宿舍关系、学习压力和专业适应等问题。</p>
-   `
-  },
-  {
-   heading: '英语、证书、竞赛与科研',
-   body: `
-    <dl>
-     <div><dt>语言与证书</dt><dd>根据班型安排大学英语四级、外刊精读或雅思课程。结合专业方向筛选证书，规划普通话、计算机等级考试等备考任务。</dd></div>
-     <div><dt>竞赛与科研</dt><dd>结合专业、时间投入和发展目标选择竞赛，了解报名和组队要求。指导学生联系导师、了解课题组，学习文献检索、论文选题、写作和学术规范。</dd></div>
-     <div><dt>成长档案</dt><dd>整理成绩单、证书、奖项和实践经历。结合学生的兴趣和时间安排，分析参加班委、学生会或社团工作的选择。</dd></div>
-    </dl>
-   `
-  },
-  {
-   heading: '学业托管班型与专项辅导',
-   figure: ['yangfan-classes', '大一学业托管班型对照表'],
-   body: `
-    <dl>
-     <div><dt>大一学业托管 A 班、B 班</dt><dd>A 班提供 20 节绩点一对一辅导，B 班提供 30 节，每节 45 分钟。B 班另有论文写作进阶课程和竞赛课十选一。</dd></div>
-     <div><dt>转专业专项班</dt><dd>核对目标专业的成绩门槛、考试、面试和材料要求，指导申请流程，安排笔试辅导和模拟面试，由专属学管师跟进答疑。</dd></div>
-     <div><dt>中外合作班（4+0）</dt><dd>提供英语四级、外刊精读和雅思听、说、读、写课程。</dd></div>
-     <div><dt>留学班</dt><dd>提供雅思系统课程和 10 节雅思一对一辅导，每节 45 分钟，另有实习申请和志愿服务活动指导。</dd></div>
-    </dl>
-    <p class="materials">三个专项班均提供 30 节绩点一对一辅导，每节 45 分钟。需要现场指导的实操类课程，如声乐、表演、美术、体育等，不提供绩点一对一辅导。</p>
-   `
-  },
-  {
-   heading: '保研、考研、留学与就业',
-   figure: ['yangfan-paths', '大学生升学与就业方向'],
-   body: `
-    <dl>
-     <div><dt>保研</dt><dd>可从大一、大二或大三开始规划，围绕学业成绩、科研和竞赛经历准备夏令营、预推免和九月推免。</dd></div>
-     <div><dt>考研</dt><dd>提供公共课、专业课学习指导，按需求制定备考计划，并安排复试和调剂辅导。</dd></div>
-     <div><dt>留学</dt><dd>围绕申请目标规划语言学习、科研和实践经历，指导学生准备申请材料。</dd></div>
-     <div><dt>就业</dt><dd>大一、大二侧重行业与岗位探索，大三、大四及研究生阶段可按求职目标安排简历优化、网申、笔试和模拟面试辅导。</dd></div>
-    </dl>
-   `
-  }
- ]
-};
-const plans=[...coreServices,qihang,yangfan];
-function planCover([name,width,height],alt=''){
- return `<img src="assets/${name}.webp" width="${width}" height="${height}" alt="${esc(alt)}" ${alt?'fetchpriority="high"':'loading="lazy"'}>`;
-}
-function planCard({id,title,summary,cover}){
- return `<a class="plan-card" id="${id}" href="${id}.html?v=${revision}">
-  ${planCover(cover)}
-  <div><h2>${esc(title)}</h2><p>${esc(summary)}</p>
-  <span class="more">查看服务详情 ${icon('arrow')}</span></div>
- </a>`;
-}
-function planFigure([name,caption]){
- const src=`assets/plans/${name}.webp`;
- return `<figure class="manual ${name}">
-  <a href="${src}" ${external} aria-label="查看大图：${caption}">
-   <img src="${src}" alt="${caption}" loading="lazy">
-   <span>${caption} · 查看大图</span>
-  </a>
- </figure>`;
-}
-function serviceSection({heading,items,note}){
- return `<section class="service-group">
-  <h2>${esc(heading)}</h2>
-  <dl>${items.map(([name,description,options])=>`<div>
-   <dt>${esc(name)}</dt>
-   <dd>${esc(description)}${options?`<ul>${options.map(option=>`<li>${esc(option)}</li>`).join('')}</ul>`:''}</dd>
-  </div>`).join('\n')}</dl>
-  ${note?`<p class="materials">${esc(note)}</p>`:''}
- </section>`;
-}
-function guidanceFlow(steps){
- return `<section class="guidance-flow">
-  <h2>文化生志愿填报流程</h2>
-  <div class="guidance-content">
-   <ol>${steps.map(([label,description])=>`<li><strong>${esc(label)}</strong><p>${esc(description)}</p></li>`).join('\n')}</ol>
-   <div class="guidance-photos">
-    ${steps.filter(step=>step[2]).map(([label,,photo])=>{
-     const src=`assets/plans/zhiyuan-${photo}.webp`;
-     return `<figure><a href="${src}" ${external} aria-label="查看大图：${esc(label)}">
-      <img src="${src}" alt="${esc(label)}现场" width="523" height="257" loading="lazy">
-     </a><figcaption>${esc(label)}</figcaption></figure>`;
-    }).join('\n')}
-   </div>
-  </div>
-  <p class="materials">以上为文化生志愿填报的主要流程，具体服务内容以服务合同约定为准。</p>
- </section>`;
-}
-function planPage({title,cover,alt,intro,sections,steps}){
- const back=`<a class="plan-back" href="${links.产品与服务}">${icon('arrow')}返回产品与服务</a>`;
- const contact=`<button class="contact" data-contact>${icon('support')}咨询${title.split('-')[0]}</button>`;
- return `<article class="wrap plan">
-  ${back}
-  <div class="plan-intro">
-   <div><h1>${esc(title)}</h1><p>${esc(intro)}</p>${contact}</div>
-   ${planCover(cover,alt)}
-  </div>
-  ${sections.map(section=>section.items?serviceSection(section):`<section class="plan-section">
-   <div><h2>${esc(section.heading)}</h2>${section.body}</div>
-   ${section.figure?planFigure(section.figure):''}
-  </section>`).join('\n')}
-  ${steps?guidanceFlow(steps):''}
-  <aside>${back}${contact}</aside>
- </article>`;
-}
 const services = banner('产品与服务','PRODUCTS &amp; SERVICES','study')+`
 <div class="wrap services">
- <div class="plan-catalog">${plans.map(planCard).join('\n')}</div>
  <section>
   <h2>${icon('book')}高中升学规划</h2>
   <dl>
@@ -403,7 +207,7 @@ const services = banner('产品与服务','PRODUCTS &amp; SERVICES','study')+`
    <div><dt>就业准备</dt><dd>针对考公、考编和央国企求职，核对岗位的专业和学历要求，制定备考与求职计划。</dd></div>
   </dl>
  </section>
- <aside>${icon('message')}<div>想了解哪项服务适合你？欢迎致电 <a href="tel:${phone}">${phone}</a> 咨询。</div>
+ <aside>${icon('message')}<div>想和老师聊聊升学或就业规划？欢迎致电 <a href="tel:${phone}">${phone}</a> 咨询。</div>
  <button class="contact" data-contact>联系我们</button></aside>
 </div>`;
 const about = banner('关于我们','ABOUT US','city')+`
@@ -443,13 +247,11 @@ const about = banner('关于我们','ABOUT US','city')+`
  ${contactInfo}<output role="status" class="feedback"></output>
 </section>`;
 for (const [page,body,desc,file=files[page],title=page==='首页'?brand:page] of [
- ['首页',home,company+'官网，阅读高考资讯和公司动态，了解升学与就业规划服务、师资力量和联系方式。'],
- ['高考资讯',news,'智荟潇湘教育高考资讯，阅读院校解读、专业介绍和教育资讯。'],
+ ['首页',home,company+'官网，了解公司动态、升学与就业规划服务、师资力量和联系方式。'],
  ['公司动态',companyNews,brand+'公司动态，了解团队近况、服务更新和公司公告。'],
- ['产品与服务',services,brand+'提供'+plans.map(p=>p.title).join('、')+'，覆盖高中升学规划与大学发展规划。'],
+ ['产品与服务',services,brand+'提供高中升学规划与大学发展规划，帮助学生安排选科、升学和就业准备。'],
  ['师资力量',team,brand+'师资力量，了解'+teachers.map(t=>t.name).join('、')+'的专业资历、擅长方向与服务理念。'],
  ['关于我们',about,company+'的公司介绍、规划服务、企业文化和联系方式。'],
- ...plans.map(plan=>['产品与服务',planPage(plan),plan.intro,plan.id+'.html',plan.title]),
  ...reports.map(item=>['公司动态',reportPage(item),item.summary,item.slug+'.html',item.title])
 ]){
  const jsonLD = { '@context':'https://schema.org','@type':'Organization',name:company,alternateName:brand,telephone:'+86'+phone,email,address:{'@type':'PostalAddress',addressCountry:'CN',addressRegion:'湖南省',addressLocality:'长沙市',streetAddress:address.slice(6)}};
