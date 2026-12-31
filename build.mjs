@@ -13,7 +13,7 @@ const files = {
 // 导航改版时同步更新内页、样式和脚本的缓存版本，保留原有页面路径。
 const server=process.env.ZHXX_TARGET==='server';
 const output=server?'dist-server':'dist';
-const revision = 'nav-10-overview'+(server?'-report-4':'');
+const revision = 'nav-10-overview-icp'+(server?'-report-4':'');
 if(server){
  mkdirSync(output,{recursive:true});
  cpSync('dist/assets',output+'/assets',{recursive:true});
@@ -78,7 +78,10 @@ const footer = `<footer>
   <a href="mailto:${email}">${icon('mail')}${email}</a>
   <span>${icon('pin')}办公地址　${address}</span></div>
  </div><figure class="wechat-footer">${qr}<figcaption>扫码关注微信公众号</figcaption></figure></div>
- <div class="copyright">© ${new Date().getFullYear()} ${company}　版权所有</div>
+ <div class="copyright">
+  <span>© ${new Date().getFullYear()} ${company}　版权所有</span>
+  <a href="https://beian.miit.gov.cn/" ${external}>湘ICP备2026065661号-1</a>
+ </div>
  </div>
 </footer>${dialog}`;
 const sectionHeading = (cn,en)=> `<div class="heading"><h2>${cn}</h2><span lang="en">${en}</span></div>`;

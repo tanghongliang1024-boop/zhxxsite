@@ -63,6 +63,9 @@ for(const name of [...pages,...reports])test(name+' 导航、联系信息和本�
   assert.equal(html.match(/href="tel:18692259509"/g)?.length,contactBlocks+1+(name==='services'?1:0));
   assert.equal(html.match(/data-copy="18692259509"/g)?.length,contactBlocks);
   assert.match(html,/<footer>[\s\S]*?咨询电话　18692259509<\/a>/);
+  const footer=html.match(/<footer>([\s\S]*?)<\/footer>/)[1];
+  assert.ok(footer.includes('<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026065661号-1</a>'));
+  assert.equal(html.split('湘ICP备2026065661号-1').length-1,1);
   for(const [,file] of html.matchAll(/(?:src|href)="([^":]+)"/g)){
     if(file.startsWith('#'))assert.ok(html.includes('id="'+file.slice(1)+'"'),file);
     else assert.ok(existsSync(output+'/'+file.split('?')[0]),file);

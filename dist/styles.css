@@ -1,4 +1,4 @@
-@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-10-overview) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:ZhDisplay;src:url(assets/heading.woff2?v=nav-10-overview-icp) format('woff2');font-weight:800;font-display:swap}
 :root{
  --brand:#2b3c74;--deep:#182961;--ink:#182645;--muted:#5f6d86;
  --button-face:#fff;--mist:#f3f6fc;--line:#e1e7f1;--bar:86px;
@@ -96,7 +96,8 @@ footer .brand img{width:190px;filter:brightness(0) invert(1)}
 .details span{flex-basis:100%}
 footer nav{gap:clamp(12px,1.75vw,28px)}
 footer a:hover,footer button:hover{color:#91caff}
-.copyright{padding:19px 0;border-top:1px solid #ffffff2e;color:#b7c7e4;font-size:.85rem}
+.copyright{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:19px 0;border-top:1px solid #ffffff2e;color:#b7c7e4;font-size:.85rem}
+.copyright a{white-space:nowrap;text-decoration:underline;text-underline-offset:.22em}
 
 /* Inner pages */
 .banner{height:clamp(220px,19.5vw,380px);position:relative;isolation:isolate;color:white;display:grid;align-items:center}
@@ -258,6 +259,8 @@ dialog>p{color:var(--muted);margin-top:6px}
  .footer-body{grid-template-columns:1fr;gap:20px;padding-block:32px}
  .foot-top{gap:22px}
  .wechat-footer{justify-self:center}
+ .copyright{flex-direction:column;align-items:flex-start}
+ .copyright span{font-size:clamp(.75rem,3.8vw,.85rem)}
  footer nav{width:100%;justify-content:space-between;gap:0;font-size:clamp(.8rem,3.85vw,.95rem)}
  .details{font-size:.875rem;padding-top:24px;gap:14px}
  .details>*{align-items:flex-start}
